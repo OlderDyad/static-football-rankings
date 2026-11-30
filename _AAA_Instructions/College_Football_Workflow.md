@@ -9,7 +9,7 @@ cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
 python wolfe_weekly.py --commit --update-scores
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
-python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week 44 --yes --no-snapshot
+python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week 48 --yes --no-snapshot
 python run_full_rankings_recalc.py --league 2 --begin 2025 --end 1869 --week 52 --yes
 python run_full_rankings_recalc.py --league 2 --begin 1869 --end 2025 --week 52 --yes
 
@@ -19,8 +19,9 @@ python island_worklist.py
 python generate_college_site.py
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings
+
 git add docs
-git commit -m "College rerate: 2026 week 44"
+git commit -m "College rerate: 2026 week 47"
 git push
 
 
@@ -110,10 +111,20 @@ Inclusion rule: a game belongs in `College_Scores` when at least one team is a c
 
    ```
    cd ..
-   python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week <week> --yes --no-snapshot
+   python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week 44 --yes --no-snapshot
    ```
 
 3. `python generate_college_site.py` (from `python_scripts/college`), then commit and push `docs/data/college` (and any page changes). Week number = the same week number the HS weekly run uses.
+
+python game_residuals.py --min-games 5
+python island_worklist.py
+python generate_college_site.py
+
+4. cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings
+git add docs
+git commit -m "College site: forward rerate with dropped-digit fixes and forfeit exclusion"
+git push
+
 
 ---
 
@@ -136,6 +147,11 @@ Volatility query: compare the two latest snapshots in `College_Rankings_Converge
 ---
 
 ## 4. Data-quality tools
+
+quick guide:
+python island_worklist.py
+python missing_games_audit.py
+
 
 | Script | Purpose | Changes data? |
 |---|---|---|
@@ -298,17 +314,6 @@ Winsipedia (2026-10-26 on):
 - DROPPED DIGITS (2026-10-31): Access rows often kept only the first digit of a two-digit score (Fordham, Georgia-Auburn, Oregon St, Manhattan, Rose Bowls). `check_dropped_digits.py` reads dropped_digit_candidates.csv (SSMS export: 1912-1950 games with a 1, 4 or 5) and checks each on Winsipedia -> dropped_digit_results.csv (CONFIRMED / FIX / DIFFERENT / NOT FOUND). 207 checked: 93 real, 80 fixed (incl. W&J, Waynesburg, Trinity CT from batch 5 conflicts), 31 not found. Before 1912 4s and 5s are normal (TD = 5, FG = 4/5). Still to do: run the same idea for 1951+ (any non-forfeit 1).
 - FORFEITS: 1-0 / 0-1 games marked Forfeit = 1 (252, all seasons). GetScores already excludes Forfeit = 1 for college (checked 1899: 0 of 3 returned). game_residuals.py and island_worklist.py now skip forfeits too (backups *_2026-10-31.py.bak).
 - Rerate 2026-10-31: BACKWARD (after the alias sweep, Sawanee merge, 2021 relabel, batch 5); the 80 digit fixes and forfeits land in the next run, which is FORWARD. Residual leads: 1948 Northern St SD-'Marquette' (= Northern Michigan?), 1924 Eastern Kentucky-St Mary's CA (= St Mary's KY), 1914 Susquehanna-Carlisle Indian School, possible swaps 2026 Presbyterian-St Thomas MN, 2021 Texas College-Oklahoma Panhandle St, 2024 Minnesota-Duluth-SW Minnesota St, 1985 Austin Peay-Kentucky St. Island target: 1926 HBCU cluster (Hampton, Virginia Union, NC A&T, Howard).
-- 2026-11-01: `check_residual_games.py --top 400` checks the worst residual games on Winsipedia (CONFIRMED / SWAPPED / DIGIT / DIFFERENT / OTHER SCHOOL / WRONG OPPONENT); 270 of 400 were real. Found: AUSTIN PEAY Access block 88973-89570 had 220 games with the two scores reversed -> swapped (plus 1953 Murray St 13-34); bare 'Washington' games -> Washington U. / Washington MD; 'Indiana' -> Indiana PA; 'Lincoln' -> Lincoln MO; Georgetown DC vs Kentucky Wesleyan -> Georgetown KY.
-- SIDEARM LUMPING: minerathletics.com links every one-off opponent's 'History' to the Christian Brothers page (id 368), so fetch_opponent_history.py filed 25 Missouri S&T games (Kirksville Osteopaths, Battery A, Shurtleff, Marion Sims, ...) as Christian Brothers -> renamed from the school's season schedules (/schedule/<year>). Only 8 were real CBC games; 1913 (history id 15) = Christian Brothers TN. Check other opponent-history imports for an opponent with too many scattered games.
-- `audit_vs_winsipedia_cache.py` compares every game with the ~15,800 cached Winsipedia pages (no web requests; matched by team and date +/-2): 26 swapped/digit fixed (mostly Fordham 1929-50 'first digit only'), 187 same-opponent score differences flagged Score_Disputed. No other reversed blocks found.
-- Second source for early schedules: ahsfhs.org/college/Teams2/gamesbyyear.asp?Year=<y>&Team=<name> (confirmed Nevada 132-0 Pacific 1919, where Winsipedia has 127-0).
-- Batches 6 (2026-11-02, 1,047 new) and 7 (2026-11-02/03, 30 schools) committed; lists kept as winsipedia_list_batch6.csv / current winsipedia_list.csv. Winsipedia STUB pages (only games vs tracked teams; 'No games found' most years): Wayne State MI, Carroll MT, Lebanon Valley, St Peter's, Upsala, Williams/Tufts/Wesleyan/Bates/Bowdoin/Colby before 2000 -- use the school's own site instead. Charleston Southern's 'Jacksonville' = Jacksonville FL; 'Point' = Point U.
-- NESCAC ISLAND (2026-11-03): since ~1992 NESCAC plays only league games (no outside opponents) -- a true island by design; its level rests on the pre-1992 outside games carried forward. 1970s-90s had only ~4 games per school-season. Filled: Amherst, Bates, Hamilton, Middlebury from Winsipedia (list winsipedia_list_nescac.csv) and Williams, Tufts, Wesleyan (to 1994), Bates, Colby 1965-2000 from their Sidearm SEASON pages with NEW `fetch_sidearm_seasons.py --site <url> --team <name> --years a-b` (30 s crawl delay; cache schedules/cache_sidearm_seasons/). 732 games added; now ~8 games per school-season, 111 outside games in the 1980s, last outside game 1991. Bowdoin and Trinity sites have no archive. Map: 'Trinity College (Conn.)', 'Trinity (Conn.)' = Trinity CT; 'Worcester Polytechnic Institute' = WPI (was matching Worcester St); 'Union College' on NESCAC sites = Union NY (edited per file). Check query: NESCAC games per decade inside vs outside (in chat 2026-11-02).
-- PREFER SEASON PAGES: Sidearm <site>/sports/football/schedule/<year> lists each game under its real opponent; opponent-history pages can lump one-off opponents (Missouri S&T case). ahsfhs.org robots.txt disallows automated access -- use it by hand only.
-- FORFEITS before 1890 un-marked (69): through 1882 games were scored by goals and from 1883 a safety could be 1 point, so 1-0 was a real result. Forfeit = 1 only for Season >= 1890.
-- CROSS-NAME DUPLICATES (2026-11-03): the 'double-booked' query (a team with two games within 2 days) found ~4,400 games stored twice under two opponent names. (a) Pure aliases merged with merge_same_school.py: Cal St-Sacramento->Sacramento St, Southwest St->SW Minnesota St (its KCAC games split to Southwestern KS, its 1923-49 Louisiana games -> Southwestern TX), FDU-Madison->FDU-Florham, Westfield, SW Baptist, SW Assem of God, Dixie St->Utah Tech, Mount St Joseph, Ohio->Ohio U., Rose-Hulman Tech, West Liberty, Western Montana->Montana-Western, Los Angeles St, Citadel, LIU->C.W. Post, Haskell Indian Nations, California Lutheran, Pikesville, SUNY-Albany, Huron->Si Tanka, Pennsylvania Military->Widener, Morris Harvey->Charleston WV, Mooney, Southern->Southern U. (b) 'Indianapolis Manual Training HS' held ~260 Jacksonville games (Access 'Jacksonville'): split to Jacksonville St, Jacksonville FL (1998-2004 Pioneer) and new Jacksonville NAS (1942-44); 12 real 1894-1903 HS games stay. (c) Winsipedia's 'Bethel (TN)' page MIXES all three Bethels -> batch 6 rows re-split by opponent state to Bethel MN / KS. (d) Imports filed GLIAC 'Wayne State' as Wayne St NE -> 497 games split back to Wayne St MI (366 duplicates). (e) NEW `fix_cross_name_dups.py` (preview / --commit) settles the rest per pair: BUSY (the wrong opponent had another game that day) -> STATE (opponent in the team's state) -> SOURCE (import beats Access) -> REVIEW; skip list fix_cross_name_skip.csv. 1,154 copies moved; ~607 REVIEW pairs left (Cal St-Fullerton/Northridge, Monmouth, Charleston, Birmingham, Lincoln...). Still to merge: Hyde Park HS/High, Williston, Olympic AC/Club, Federal City, Albertson/College of Idaho, Bailey Military, NC Pre-Flight, California-Davis/UC-Davis, Mass Maritime, Marian, Virginia Seminary, Central St (5 odd Wayne St NE games).
-- WOLFE NAMES: wolfe_weekly.py now maps Wolfe's spellings through wolfe_weekly/wolfe_name_map.csv (Wolfe,Team_Name) before matching -- his 'SE Louisiana', 'OK Panhandle St', 'Northeastern St OK', 'San Jose St', 'TAMU-Kingsville', 'Washington MO' had been inserting 2026 duplicates. Add a line whenever a weekly run shows a new alias.
-- Austin Peay block 88973-89570 stragglers (filed against 'Indianapolis Manual') moved 2026-11-03. Rerate 2026-11-03/04 BACKWARD; next is FORWARD.
 - Season fixes 2026-10-30: 627 fall-2021 games were filed as Season 2020 -> set to 2021 (50 had 2021 copies from this week's imports; copies moved, originals kept). 168 Access rows of seasons 1888-1899 had date 1884-08-01 -> 11 exact copies moved, 157 set to Aug 1 of their season; same-season near matches are real second meetings (left). Check: `WHERE MONTH(Date) BETWEEN 8 AND 12 AND Season <> YEAR(Date)` should return nothing.
 - Alias sweep 2026-10-30. Finder query: College names with >= 8 seasons and <= 2.5 games a season (aliases hide there; most hits are real thin programs). Merged (`merge_same_school.py`): Rensselaer Tech -> RPI, Worcester Tech -> WPI, Fairleigh Dickinson-Madison -> FDU-Florham, West Virginia Wesleyan -> WV Wesleyan, East Central -> East Central OK, Albany St -> Albany St GA, Cornell College -> Cornell IA (Cornell IA is the main name -- batch 5 list fixed), Washington & Lee -> Washington and Lee (State VA), Washington & Jefferson -> Wash & Jeff, Texas A&M-Corpus Christi and Corpus Christi U -> TAMU-Corpus Christi, Mount Senario -> Mt Senario, Voorhees College -> Voorhees (SC), SUNY-Farmingdale -> Farmingdale, American International -> American Int'l, Massachusetts-Dartmouth/-Lowell -> UMass-, Southern/Western Connecticut St -> Southern/Western Conn St, Southeastern Louisiana -> SE Louisiana St, Louisiana St -> LSU, Western St -> Western Colorado, Kearney -> Nebraska-Kearney, Colorado-Colorado Springs -> Colorado College (map fixed: 'University of Colorado at Colorado Springs' = Colorado College on Washburn's site), Long Island-CW Post and LIU Post -> C.W. Post, King's -> King's PA, Carroll -> Carroll MT (Albion 1947/49 -> Carroll WI; CHECK Glenville St 1993, 337371), Jamesllikin -> Millikin, Augustana -> Augustana SD (Albion 1985/94, Wisconsin Lutheran 2000 -> Augustana IL), Louisiana -> Louisiana Christian (State LA), Central -> Central IA (Sewanee 1896/97 -> new 'Central University KY'), American -> American DC (TN 1905/06 -> American Temperance), Benedictine -> Benedictine KS (IL opponents -> Benedictine IL), Cumberland -> Cumberland TN (Sewanee games) / Cumberlands KY (1985-2000). Splits by opponent state: 'Dickinson' (State was ND) = Dickinson College PA; 796 ND/SD/MT/NE/MN/IA/OR/WA/WI games -> Dickinson St (State ND). 'Unknown' = 37 Access placeholder rows (6-0/0-6/6-6, Eastern Illinois, Grambling, Glenville St) -> Duplicates.
 - SAWANEE: 957 games under the misspelling -> merged into Sewanee (892 were duplicates rated twice; 8 conflicts flagged). Its block (Access 220xxx) used short opponent names: 'Mississippi' = Mississippi College 1946-62, 'Illinois' = Illinois College 1980-81, 'Colorado' = Colorado College 2007, 'Trinity CT' = Trinity TX 1950/53 -- 16 were copies (moved), 1 renamed. Same source: Susquehanna vs 'Washington' 1929-37 = Washington MD (9 renamed, no twins). Bare big-school names in old Access blocks need an opponent-plausibility check.

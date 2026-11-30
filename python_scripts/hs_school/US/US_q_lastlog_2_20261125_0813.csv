@@ -1,0 +1,41 @@
+﻿Step4
+"
+CREATE FUNCTION dbo.Loop_Query_Step_4
+(
+    @LeagueType VARCHAR(50),
+    @Season INT,
+    @Week INT
+)
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT 
+        Season, 
+        Home AS Team, 
+        [Home Margin Performance] AS [Margin Performance], 
+        [Home Win Loss Performance] AS [Win Loss Performance], 
+        [Home Log Performance] AS [Log Performance], 
+        [Home Offense Performance] AS [Offense Performance], 
+        [Home Defense Performance] AS [Defense Performance], 
+        [Home Win] AS [Win], 
+        [Win Points], 
+        [Loss Points], 
+        Week
+    FROM dbo.Loop_Query_Step_2(@LeagueType, @Season, @Week)
+    UNION ALL
+    SELECT 
+        Season, 
+        Visitor AS Team, 
+        [Visitor Margin Performance] AS [Margin Performance], 
+        [Visitor Win Loss Performance] AS [Win Loss Performance], 
+        [Visitor Log Performance] AS [Log Performance], 
+        [Visitor Offense Performance] AS [Offense Performance], 
+        [Visitor Defense Performance] AS [Defense Performance], 
+        [Visitor Win] AS [Win], 
+        [Win Points], 
+        [Loss Points], 
+        Week
+    FROM dbo.Loop_Query_Step_3(@LeagueType, @Season, @Week)
+)
+"
