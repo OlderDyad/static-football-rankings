@@ -1,5 +1,5 @@
 # prepare_gdocs_for_import.py (Corrected Version)
-
+# Gemini API key is read from the GEMINI_API_KEY environment variable (never hard-code it).
 import os
 import google.generativeai as genai
 from google.auth.transport.requests import Request
@@ -26,7 +26,7 @@ SCOPES = ["https://www.googleapis.com/auth/documents.readonly"]
 CLIENT_SECRET_FILE = 'credentials.json'
 
 # --- AI Model ---
-GEMINI_API_KEY = 'AIzaSyC4BGBE9eJIcN0nMaeYfpqQmrGSZfU00z4' # <--- Make sure your key is pasted here
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")  # set in your environment; never commit keys
 
 # =================================================
 

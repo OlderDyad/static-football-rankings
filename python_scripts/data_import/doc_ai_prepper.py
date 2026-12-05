@@ -1,5 +1,5 @@
 # doc_ai_prepper.py (Version 2.1) 
-# GEMINI_API_KEY = 'AIzaSyC4BGBE9eJIcN0nMaeYfpqQmrGSZfU00z4' # Paste your Gemini API key here
+# Gemini API key is read from the GEMINI_API_KEY environment variable (never hard-code it).
 # PROCESSOR_ID = 'f3ec126fc70e6592' 
 
 # doc_ai_prepper.py (Version 3.0 - Final Architecture)
@@ -15,7 +15,7 @@ import re
 RAW_IMAGE_DIR = "J:\\Users\\demck\\Google Drive\\Documents\\Football\\HSF\\Newspapers\\Next_Images"
 STAGING_DIRECTORY = "J:/Users/demck/Google Drive/Documents/Football/HSF/Newspapers/Staged"
 COMPLETED_DIR = "J:\\Users\\demck\\Google Drive\\Documents\\Football\\HSF\\Newspapers\\Completed"
-GEMINI_API_KEY = 'AIzaSyC4BGBE9eJIcN0nMaeYfpqQmrGSZfU00z4' # Paste your Gemini API key here
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")  # set in your environment; never commit keys
 PROJECT_ID = 'static-football-rankings'
 LOCATION = 'us'
 PROCESSOR_ID = 'f3ec126fc70e6592'
