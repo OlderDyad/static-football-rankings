@@ -15,8 +15,9 @@ cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
 
 sql
 EXEC dbo.FinalizeMaxPrepsData @BatchID = [Your_Batch_ID];
-EXEC dbo.FinalizeMaxPrepsData @BatchID = 40;
+EXEC dbo.FinalizeMaxPrepsData @BatchID = 50;
 
+cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\data_import
 python consolidation_workflow_latin.py
 State code "US" (All states)
 option #2 (update names from state alias files)
@@ -29,7 +30,7 @@ EXEC dbo.RemoveDuplicateGamesParameterized
     @Preview = 0;
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
-   python run_full_rankings_recalc.py --begin 2026 --end 2026 --week 45 --yes (11/12/2026)
+   python run_full_rankings_recalc.py --begin 2026 --end 2026 --week 48 --yes (11/29/2026)
    python run_full_rankings_recalc.py --begin 1959 --end 1940 --week 52 --yes
 
 
@@ -39,10 +40,15 @@ cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
 python generate_latest_season.py
 python generate_upcoming_games_json.py     # Games of the Week; uses the ratings
 
+cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\data_import
+python top100_tracker.py                 # scrape top-100 teams' MaxPreps pages, rebuild page, git push
+python top100_tracker.py --no-scrape     # rebuild page from data already in the DB, then push
+python top100_tracker.py --no-push       # rebuild but don't commit/push
+
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings
 git status --short docs
 git add docs
-git commit -m "Week 42 ratings after duplicate-game cleanup"
+git commit -m "Week 48 ratings after duplicate-game cleanup"
 git push origin main
 
 Troubleshhoting:

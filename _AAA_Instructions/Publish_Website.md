@@ -1,6 +1,6 @@
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
 python run_full_rankings_recalc.py --begin 2026 --end 2026 --week 41 --yes
-python run_full_rankings_recalc.py --begin 1959 --end 1959 --week 52 --yes
+python run_full_rankings_recalc.py --begin 1927 --end 1877 --week 52 --yes
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\scripts
 .\run_update_cycle.ps1
@@ -145,5 +145,5 @@ PowerShell
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings
 git add .
-git commit -m "Regenerate all data and HTML pages [Your Date/Message]"
+git commit -m "Regenerate all data and HTML pages [2026-ratings update]"
 git push origin main
