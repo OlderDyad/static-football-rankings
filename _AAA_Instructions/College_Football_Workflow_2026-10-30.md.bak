@@ -9,7 +9,7 @@ cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
 python wolfe_weekly.py --commit --update-scores
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
-python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week 44 --yes --no-snapshot
+python run_full_rankings_recalc.py --league 2 --begin 2026 --end 2026 --week 49 --yes --no-snapshot
 python run_full_rankings_recalc.py --league 2 --begin 2025 --end 1869 --week 52 --yes
 python run_full_rankings_recalc.py --league 2 --begin 1869 --end 2025 --week 52 --yes
 
@@ -20,7 +20,7 @@ python generate_college_site.py
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings
 git add docs
-git commit -m "College rerate: 2026 week 44"
+git commit -m "College rerate: 2026 week 49"
 git push
 
 

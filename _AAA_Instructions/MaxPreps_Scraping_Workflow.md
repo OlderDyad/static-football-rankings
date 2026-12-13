@@ -30,7 +30,7 @@ EXEC dbo.RemoveDuplicateGamesParameterized
     @Preview = 0;
 
 cd C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts
-   python run_full_rankings_recalc.py --begin 2026 --end 2026 --week 48 --yes (11/29/2026)
+   python run_full_rankings_recalc.py --begin 2026 --end 2026 --week 49 --yes (12/06/2026)
    python run_full_rankings_recalc.py --begin 1959 --end 1940 --week 52 --yes
 
 
