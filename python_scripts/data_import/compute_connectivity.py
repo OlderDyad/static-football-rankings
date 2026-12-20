@@ -29,7 +29,7 @@ SIGMA = 15.0      # typical error of one game margin (points)
 K = 64            # random projections per season
 MIN_TAU2 = 25.0
 LIST_MIN_CR = 30.0   # ineligible page lists teams rated at least this high
-REGIONAL_MIN = 30   # a separate group this large is a regional network (eligible), smaller ones are not connected
+REGIONAL_MIN = 15   # a separate group this large is a regional network (eligible), smaller ones are not connected
 LEVEL_SE = 10.0     # extra +/- for a regional network: its level against the rest of the country is not measured
 NONVARSITY = re.compile(r"\bJV\b|Junior Varsity|Frosh|Freshm|Reserves?\b|\bB Team\b|Sophomore|Bobkittens", re.I)
 

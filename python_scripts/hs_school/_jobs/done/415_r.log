@@ -1,0 +1,24 @@
+
+>>> remap MD --url "https://www.maxpreps.com/md/baltimore/st-frances-academy-panthers/football/schedule/" --to "Baltimore St. Frances Academy (MD)" --commit
+
+REMAP https://www.maxpreps.com/md/baltimore/st-frances-academy-panthers/football/schedule/ -> Baltimore St. Frances Academy (MD) - COMMIT
+   URL                                       ProperName                  Team_ID  NewProperName                       NewTeam_ID
+   https://www.maxpreps.com/md/baltimore/st  Baltimore St. Frances (MD)  49454    Baltimore St. Frances Academy (MD)  59344     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> remap TX --url "https://www.maxpreps.com/tx/houston/north-shore-mustangs/football/schedule/" --to "Houston Galena Park North Shore (TX)" --commit
+
+REMAP https://www.maxpreps.com/tx/houston/north-shore-mustangs/football/schedule/ -> Houston Galena Park North Shore (TX) - COMMIT
+   URL                                       ProperName                Team_ID  NewProperName                         NewTeam_ID
+   https://www.maxpreps.com/tx/houston/nort  Houston North Shore (TX)  17117    Houston Galena Park North Shore (TX)  63248     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> query US aq.sql
+
+QUERY aq (2 result sets)
+ set 1: 2 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\US\US_q_aq_1_20261220_1645.csv
+ set 2: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\US\US_q_aq_2_20261220_1645.csv
+
+=== OK 2026-12-20 16:45:46
