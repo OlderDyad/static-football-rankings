@@ -1,0 +1,145 @@
+"""
+compute_connectivity.py - how well each team-season's rating is pinned down by its schedule.
+
+For every season it builds the game network (same games the ratings use), finds the main
+connected network, and estimates each team's rating uncertainty (+/- points): the standard
+error of a least-squares rating with ~15 points of noise per game margin (graph Laplacian,
+random-projection estimate, 64 solves per season; about 1 minute for all seasons).
+
+Writes dbo.HS_TeamSeason_Connectivity (rebuilt each run):
+  Season, Team, Games, Comp_Size, Connected (0 = no games linking the team to the season's main network),
+  SE (+/- points, NULL when not connected), Non_Varsity (JV/Frosh/Reserves names),
+  Combined_Rating (week 52), Adjusted_Rating (rating pulled toward the season average in proportion
+  to its uncertainty: mean + (CR - mean) * tau^2 / (tau^2 + SE^2)), Eligible, Reason.
+and docs/data/ineligible/ineligible-teams.json for the Ineligible Teams page.
+
+Lists (all-time, decade, state teams) rank by Adjusted_Rating and skip Eligible = 0.
+Run after the ratings recalc, before generate_site_data.py / generate_global_data.py
+(run_update_cycle.ps1 does this).
+"""
+import os, re, json, time, collections
+from datetime import datetime
+import numpy as np, pyodbc
+import scipy.sparse as sp, scipy.sparse.linalg as sla
+from scipy.sparse.csgraph import connected_components
+
+SERVER = r'McKnights-PC\SQLEXPRESS01'; DATABASE = 'hs_football_database'
+DOCS_ROOT = r"C:\Users\demck\OneDrive\Football_2024\static-football-rankings\docs\data"
+SIGMA = 15.0      # typical error of one game margin (points)
+K = 64            # random projections per season
+MIN_TAU2 = 25.0
+LIST_MIN_CR = 30.0   # ineligible page lists teams rated at least this high
+NONVARSITY = re.compile(r"\bJV\b|Junior Varsity|Frosh|Freshm|Reserves?\b|\bB Team\b|Sophomore|Bobkittens", re.I)
+
+GAMES_SQL = """
+SELECT s.Season, RTRIM(s.Home), RTRIM(s.Visitor)
+FROM dbo.HS_Scores s
+WHERE s.Home_Score IS NOT NULL AND s.Visitor_Score IS NOT NULL AND s.Home IS NOT NULL AND s.Visitor IS NOT NULL
+  AND (s.Forfeit = 0 OR (s.Forfeit IS NULL AND NOT (s.Season > 1949 AND (
+        (s.Home_Score = 1 AND s.Visitor_Score = 0) OR (s.Home_Score = 0 AND s.Visitor_Score = 1) OR
+        (s.Home_Score = 2 AND s.Visitor_Score = 0) OR (s.Home_Score = 0 AND s.Visitor_Score = 2)))))
+"""
+RATINGS_SQL = "SELECT Season, RTRIM(Home), Combined_Rating FROM dbo.HS_Rankings WHERE Week = 52 AND Combined_Rating IS NOT NULL"
+
+DDL = """
+IF OBJECT_ID('dbo.HS_TeamSeason_Connectivity') IS NULL
+CREATE TABLE dbo.HS_TeamSeason_Connectivity (
+    Season int NOT NULL, Team nvarchar(150) NOT NULL, Games int NOT NULL, Comp_Size int NOT NULL,
+    Connected bit NOT NULL, SE float NULL, Non_Varsity bit NOT NULL,
+    Combined_Rating float NULL, Adjusted_Rating float NULL, Eligible bit NOT NULL, Reason varchar(40) NULL,
+    Updated datetime2(0) NOT NULL CONSTRAINT DF_HSTSC_Updated DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_HS_TeamSeason_Connectivity PRIMARY KEY (Season, Team))
+"""
+
+def season_se(edges, rng):
+    nodes = sorted({t for e in edges for t in e}); ix = {t: i for i, t in enumerate(nodes)}; n = len(nodes)
+    ed = [(ix[h], ix[v]) for h, v in edges if h != v]
+    games = collections.Counter(t for e in edges for t in e)
+    if not ed:
+        return {t: (games[t], 1, False, None) for t in nodes}
+    a = np.array([x for x, _ in ed]); b = np.array([y for _, y in ed]); m = len(ed)
+    B = sp.csr_matrix((np.r_[np.ones(m), -np.ones(m)], (np.r_[np.arange(m), np.arange(m)], np.r_[a, b])), shape=(m, n))
+    L = (B.T @ B).tocsr()
+    _, lab = connected_components(L, directed=False)
+    sizes = np.bincount(lab); main = sizes.argmax(); keep = np.where(lab == main)[0]
+    pos = -np.ones(n, dtype=int); pos[keep] = np.arange(len(keep))
+    res = {}
+    se = np.full(n, np.nan)
+    if len(keep) > 2:
+        rows = np.where(lab[a] == main)[0]
+        Bm = B[rows][:, keep]
+        Lm = L[keep][:, keep].tocsc()
+        Q = rng.choice([-1.0, 1.0], size=(K, Bm.shape[0])) / np.sqrt(K)
+        R = np.asarray((Q @ Bm).T)
+        sel = np.arange(1, len(keep))
+        lu = sla.splu(Lm[sel][:, sel])
+        Y = np.zeros((len(keep), K)); Y[sel] = lu.solve(R[sel]); Y -= Y.mean(axis=0)
+        se[keep] = SIGMA * np.sqrt((Y ** 2).sum(axis=1))
+    for t, i in ix.items():
+        conn = lab[i] == main and len(keep) > 2
+        res[t] = (games[t], int(sizes[lab[i]]), bool(conn), float(se[i]) if conn else None)
+    return res
+
+def main():
+    t0 = time.time()
+    conn = pyodbc.connect(f'DRIVER={{ODBC Driver 17 for SQL Server}};SERVER={SERVER};DATABASE={DATABASE};Trusted_Connection=yes;')
+    cur = conn.cursor()
+    print('Reading games...', flush=True)
+    by_season = collections.defaultdict(list)
+    cur.execute(GAMES_SQL)
+    while True:
+        rows = cur.fetchmany(200000)
+        if not rows: break
+        for s, h, v in rows: by_season[s].append((h, v))
+    print('Reading week-52 ratings...', flush=True)
+    cr = {}
+    cur.execute(RATINGS_SQL)
+    for s, t, c in cur.fetchall(): cr[(s, t)] = float(c)
+    rng = np.random.default_rng(20261217)
+    out = []
+    for s in sorted(by_season):
+        res = season_se(by_season[s], rng)
+        crs = [cr[(s, t)] for t in res if (s, t) in cr]
+        ses = [v[3] for v in res.values() if v[3] is not None]
+        mean = float(np.mean(crs)) if crs else 0.0
+        sd2 = float(np.var(crs)) if len(crs) > 1 else 0.0
+        tau2 = max(sd2 - (float(np.median(ses)) ** 2 if ses else 0.0), MIN_TAU2)
+        for t, (g, comp, connected, se) in res.items():
+            c = cr.get((s, t))
+            adj = None if (c is None or se is None) else mean + (c - mean) * tau2 / (tau2 + se * se)
+            nv = bool(NONVARSITY.search(t))
+            reason = 'Not connected' if not connected else ('Non-varsity' if nv else None)
+            out.append((s, t[:150], g, comp, connected, se, nv, c, adj, reason is None, reason))
+        if s % 10 == 0: print(f'  {s}: {len(res):,} teams', flush=True)
+    print(f'Computed {len(out):,} team-seasons in {time.time()-t0:.0f}s; writing table...', flush=True)
+    cur.execute(DDL); cur.execute('TRUNCATE TABLE dbo.HS_TeamSeason_Connectivity'); conn.commit()
+    cur.fast_executemany = True
+    ins = ('INSERT INTO dbo.HS_TeamSeason_Connectivity (Season, Team, Games, Comp_Size, Connected, SE, Non_Varsity, '
+           'Combined_Rating, Adjusted_Rating, Eligible, Reason) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    seen = set(); rows = []
+    for r in out:
+        k = (r[0], r[1].lower())
+        if k in seen: continue      # case-only duplicates collide on the primary key
+        seen.add(k); rows.append(r)
+    for i in range(0, len(rows), 50000):
+        cur.executemany(ins, rows[i:i + 50000]); conn.commit()
+    print(f'  table rows: {len(rows):,}', flush=True)
+    # Ineligible page data: teams rated high enough to matter
+    inel = [r for r in rows if not r[9] and r[7] is not None and r[7] >= LIST_MIN_CR]
+    inel.sort(key=lambda r: -r[7])
+    items = [{"rank": i + 1, "team": r[1], "season": r[0], "combined": round(r[7], 2), "games": r[2],
+              "reason": r[10], "group_size": r[3]} for i, r in enumerate(inel)]
+    summary = collections.Counter(r[10] for r in rows if not r[9])
+    data = {"metadata": {"timestamp": datetime.now().isoformat(), "type": "ineligible-teams",
+                         "totalItems": len(items), "minCombined": LIST_MIN_CR,
+                         "counts": {"not_connected": summary.get('Not connected', 0), "non_varsity": summary.get('Non-varsity', 0),
+                                    "team_seasons": len(rows)},
+                         "sigma": SIGMA},
+            "items": items}
+    od = os.path.join(DOCS_ROOT, 'ineligible'); os.makedirs(od, exist_ok=True)
+    with open(os.path.join(od, 'ineligible-teams.json'), 'w', encoding='utf-8') as f: json.dump(data, f)
+    print(f'Ineligible page: {len(items):,} team-seasons (rated {LIST_MIN_CR}+). Done in {time.time()-t0:.0f}s.')
+    conn.close()
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,16 @@
+
+>>> dedup ND --commit
+
+DEDUP v4 ND - COMMIT
+ dedup_archive: 0 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_COMMITTED_20261218_0825.csv
+ dedup_review: 271 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_COMMITTED_20261218_0825.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_COMMITTED_20261218_0825.csv
+   Mode       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID
+   COMMITTED  ND     39610         0                    271              None 
+
+>>> query ND nd_gpt2.sql
+
+QUERY nd_gpt2 (1 result sets)
+ set 1: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd_gpt2_1_20261218_0826.csv
+
+=== OK 2026-12-18 08:26:09

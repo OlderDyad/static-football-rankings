@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the Ratings Work - McKnight's American Football Rankings</title>
+    <meta name="description" content="How McKnight's American Football Rankings rate every high school and college team since 1869: margin rating, combined rating, uncertainty, adjusted rating and eligibility.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link href="/static-football-rankings/css/styles.css" rel="stylesheet">
+
+    <style>
+        .about h2 { font-size: 1.35rem; margin-top: 2rem; padding-bottom: .3rem; border-bottom: 2px solid #dee2e6; }
+        .about p, .about li { line-height: 1.6; }
+        .formula { background: #f8f9fa; border-left: 4px solid #1b5e20; padding: .75rem 1rem; font-family: Consolas, monospace; margin: 1rem 0; }
+        .example { background: #f1f8f2; border-radius: 6px; padding: .75rem 1rem; margin: 1rem 0; }
+        .about table { font-size: .95rem; }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC17GSJ4S0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      if (!navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) gtag('config', 'G-GC17GSJ4S0');
+    </script>
+    <link rel="icon" href="/static-football-rankings/favicon.ico" sizes="any">
+
+    <link rel="icon" type="image/svg+xml" href="/static-football-rankings/images/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/static-football-rankings/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/static-football-rankings/site.webmanifest">
+    <meta name="theme-color" content="#1b5e20">
+</head>
+<body>
+    <div class="header-banner">
+        <img src="/static-football-rankings/images/football-field-top.jpg" alt="Football Field Header" class="w-100" />
+    </div>
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/static-football-rankings/index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">How the Ratings Work</li>
+        </ol></nav>
+    </div>
+    <div class="container mt-4 about" style="max-width: 900px;">
+        <h1 class="mb-1">How the Ratings Work</h1>
+        <p class="text-muted">One method, applied the same way to every game in the database, from the 1870s to last Friday night.</p>
+
+        <h2>The short version</h2>
+        <p>Every team gets a rating in points. The difference between two teams' ratings is how many points the first team would be expected to win by on a neutral field. A team's rating comes from its margins of victory and defeat, adjusted for how good its opponents were, and its opponents' ratings come the same way from their own games. Everything is connected: a team in Maine and a team in California can be compared because chains of games link them.</p>
+
+        <h2>1. Margin rating</h2>
+        <p>Each game gives each team a <strong>performance</strong>: its opponent's rating plus the margin of the game (adjusted for home field when the location is known; see below).</p>
+        <div class="formula">Game performance = Opponent's rating + (Points for &minus; Points against)</div>
+        <p>A team's <strong>margin rating</strong> is the average of its game performances for the season. Because every opponent's rating depends on its own opponents, the calculation goes around many times (up to 2,048 passes per season) until the ratings settle. The first pass starts from each team's ratings in the nearby seasons.</p>
+        <div class="example"><strong>Example.</strong> A team beats an opponent rated 20 by 14 points. That game's performance is 20 + 14 = 34. If it then loses by 3 to a team rated 40, that performance is 40 &minus; 3 = 37. Its rating after two games is the average, 35.5.</div>
+        <p><strong>Home field.</strong> Home teams win by about 1.6 points more than the ratings alone predict (measured on 1.2 million games from 2010&ndash;2024). When a game's location is recorded, 1.6 points is taken off the home team's margin before it counts toward the ratings, so a 14-point home win counts as 12.4. Neutral-site games, and older games whose location is not recorded, count at their actual margin; most teams play about as many home games as road games, so this has little effect. Locations are added as they are found. Game lines, such as those on the Top 100 Results page, add the same 1.6 points for the home team.</p>
+        <p>Forfeits are not counted, and neither are 1&ndash;0 and 2&ndash;0 scores after 1949 (which are forfeits recorded as scores).</p>
+
+        <h2>2. Combined rating</h2>
+        <div class="formula">Combined Rating = 0.958 &times; Margin Rating + 2.79</div>
+        <p>The Combined Rating is the number shown on most pages. Its formula was chosen by testing against real results: it was fitted on 3.5 million games from 1950&ndash;2015, checked on 2016&ndash;2020, and then tested on 329,000 games from 2021&ndash;2024 that it had never seen. On those games it picked the winner <strong>88.4%</strong> of the time and was off by about <strong>13 points</strong> on the margin, a typical amount for football ratings. Versions that also counted wins and losses, or that compressed big margins, predicted no better and rewarded weak schedules, so the rating is based on margin alone.</p>
+        <p><strong>Offense</strong> and <strong>Defense</strong> split a team's rating into points scored and points allowed compared with what its opponents usually score and allow. A strong offense is a large positive number; a strong defense is a large negative number (it allows fewer points than expected).</p>
+
+        <h2>3. Uncertainty (&plusmn;)</h2>
+        <p>Some ratings are pinned down much better than others. A modern team that plays 12 games against well-connected opponents has a rating good to about &plusmn;5 points. A 1920 team that played 6 games, mostly against nearby schools that rarely played anyone else, might only be good to &plusmn;20. The &plusmn; on the list pages is this uncertainty. It depends on how many games a team played and how well its opponents are linked, through their own games, to every other team that season.</p>
+
+        <h2>4. Adjusted rating (how the lists are ranked)</h2>
+        <p>The all-time, decade and state team lists are ranked by an <strong>adjusted rating</strong>: the Combined Rating pulled toward the season's average in proportion to its uncertainty.</p>
+        <div class="formula">Adjusted = season average + (Combined &minus; season average) &times; S&sup2; &divide; (S&sup2; + &plusmn;&sup2;)</div>
+        <p>Here S is how widely that season's ratings really spread. A well-measured rating (&plusmn;5) barely moves; a thinly measured one (&plusmn;20) moves a lot. This matters because the most extreme ratings in any list are mostly the uncertain ones: when a rating rests on a few games against isolated opponents, a few lopsided scores can push it far too high. Without this adjustment, almost every spot in the all-time top 100 went to early-1900s teams with thin schedules. Statisticians call this &ldquo;shrinkage&rdquo;; baseball analysts use the same idea to rank hitters who have very different numbers of at-bats.</p>
+        <table class="table table-sm">
+            <thead><tr><th>Team</th><th>Combined</th><th>&plusmn;</th><th>Adjusted</th></tr></thead>
+            <tbody>
+                <tr><td>Santa Ana Mater Dei (CA) 2021</td><td>85.9</td><td>5.5</td><td>82.5</td></tr>
+                <tr><td>Everett (WA) 1920</td><td>116.9</td><td>16.6</td><td>88.2</td></tr>
+                <tr><td>Everett Alumni (WA) 1920</td><td>116.9</td><td>23.5</td><td>70.4</td></tr>
+            </tbody>
+        </table>
+        <p>The adjusted rating is only used to order the lists. Each team's Combined Rating is unchanged and is shown beside it.</p>
+
+        <h2>5. Teams that are not ranked</h2>
+        <p>Two kinds of team-seasons are left off the lists. Their games and ratings stay in the database.</p>
+        <ul>
+            <li><strong>Not connected:</strong> teams whose games do not link them, through any chain of opponents, to the main network of teams that season, in a separate group of fewer than 30 teams. A small group that only played each other can be rated against itself but not against anyone else.</li>
+            <li><strong>Non-varsity:</strong> junior varsity, freshman, reserve and similar teams.</li>
+        </ul>
+        <p>A larger separate group, such as a whole state that played no out-of-state games that season, stays on the lists: its teams are compared reliably with each other, but its level against the rest of the country is uncertain, so its teams carry an extra &plusmn;10 points. See the <a href="/static-football-rankings/pages/public/ineligible/index.html">Ineligible Teams</a> page for the full list. Teams move back onto the lists when new games connect them.</p>
+
+        <h2>6. Programs</h2>
+        <p>Program rankings average a school's Combined Ratings over all its eligible seasons, with a minimum number of seasons for each list (25, 50 or 100 seasons all-time; most of a decade for decade lists).</p>
+
+        <h2>7. Where the games come from</h2>
+        <p>Scores come from newspapers, school yearbooks, state association and historical society records, regional football history sites, and MaxPreps for recent seasons. Every game is checked for duplicates, wrong opponents and misread scores, and corrections are logged. If you spot a missing or wrong score, please leave a comment on the team or season page.</p>
+    </div>
+
+    <footer class="mt-5 mb-3"><div class="text-center"><p>&copy; 2026 McKnight's Football Rankings</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/static-football-rankings/js/main.js"></script>
+</body>
+</html>

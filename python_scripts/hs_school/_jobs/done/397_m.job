@@ -1,0 +1,4 @@
+move-team ND --from "Grafton-Saint Thomas (ND)" --to "Grafton (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "Velva-Sawyer (ND)" --to "Velva-Garrison (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+dedup ND --commit
+query ND nd22check_21.sql

@@ -68,6 +68,11 @@ python ingest_images_by_id.py
 # ---------------------------------------------------------
 Write-Host "STEP 2: Generating State JSON Data..." -ForegroundColor Cyan
 
+# 0. Rating connectivity: +/- uncertainty, adjusted ratings, ineligible teams (HS_TeamSeason_Connectivity + ineligible page JSON)
+Write-Host "  - Computing rating connectivity (compute_connectivity.py)..." -ForegroundColor Yellow
+python compute_connectivity.py
+if ($LASTEXITCODE -ne 0) { Write-Host "  ERROR: compute_connectivity.py failed - lists will use the previous connectivity table" -ForegroundColor Red }
+
 # 1. Generate State Teams & Programs (CT, TX, etc.)
 python generate_site_data.py
 

@@ -166,30 +166,20 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
                 SELECT TOP 5000
                     R.Home AS Team,
                     R.Season,
-                    CAST(
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score * 0.723930098938845) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss * 0.766431120247001) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Log_Score * 0.790878711628496)
-                    AS DECIMAL(18, 3)) AS Combined,
-                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss AS DECIMAL(18, 3)) AS Margin,
-                    CAST(R.Max_Min_Margin AS DECIMAL(18, 3)) AS Win_Loss,
-                    CAST(R.Defense AS DECIMAL(18, 3)) AS Offense,
-                    CAST(R.Offense AS DECIMAL(18, 3)) AS Defense,
-                    G.GamesPlayed AS Games_Played
+                    CAST(R.Combined_Rating AS DECIMAL(18, 3)) AS Combined,
+                    CAST(C.Adjusted_Rating AS DECIMAL(18, 3)) AS Adjusted,
+                    CAST(C.SE AS DECIMAL(18, 1)) AS SE,
+                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score AS DECIMAL(18, 3)) AS Margin,
+                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss AS DECIMAL(18, 3)) AS Win_Loss,
+                    CAST(R.Offense AS DECIMAL(18, 3)) AS Offense,
+                    CAST(R.Defense AS DECIMAL(18, 3)) AS Defense,
+                    C.Games AS Games_Played
                 FROM HS_Rankings R
-                INNER JOIN (
-                    SELECT TeamName, Season, COUNT(*) AS GamesPlayed
-                    FROM (
-                        SELECT Home AS TeamName, Season FROM HS_Scores WHERE Home IS NOT NULL
-                        UNION ALL
-                        SELECT Visitor AS TeamName, Season FROM HS_Scores WHERE Visitor IS NOT NULL
-                    ) AS AllGames
-                    GROUP BY TeamName, Season
-                ) G ON R.Home = G.TeamName AND R.Season = G.Season
-                WHERE R.Season >= ? AND R.Season <= ?
-                  AND R.Week = 52
-                  AND ((R.Season < 1950 AND G.GamesPlayed >= 5) OR (R.Season >= 1950 AND G.GamesPlayed >= 8))
-                ORDER BY Combined DESC
+                INNER JOIN HS_TeamSeason_Connectivity C ON C.Season = R.Season AND C.Team = R.Home AND C.Eligible = 1
+                WHERE R.Week = 52
+                  AND R.Season >= ? AND R.Season <= ?
+                  AND ((R.Season < 1950 AND C.Games >= 5) OR (R.Season >= 1950 AND C.Games >= 8))
+                ORDER BY C.Adjusted_Rating DESC
             """
             params = (decade_start, decade_start + 9)
         else:
@@ -198,29 +188,19 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
                 SELECT TOP 5000
                     R.Home AS Team,
                     R.Season,
-                    CAST(
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score * 0.723930098938845) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss * 0.766431120247001) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Log_Score * 0.790878711628496)
-                    AS DECIMAL(18, 3)) AS Combined,
-                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss AS DECIMAL(18, 3)) AS Margin,
-                    CAST(R.Max_Min_Margin AS DECIMAL(18, 3)) AS Win_Loss,
-                    CAST(R.Defense AS DECIMAL(18, 3)) AS Offense,
-                    CAST(R.Offense AS DECIMAL(18, 3)) AS Defense,
-                    G.GamesPlayed AS Games_Played
+                    CAST(R.Combined_Rating AS DECIMAL(18, 3)) AS Combined,
+                    CAST(C.Adjusted_Rating AS DECIMAL(18, 3)) AS Adjusted,
+                    CAST(C.SE AS DECIMAL(18, 1)) AS SE,
+                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score AS DECIMAL(18, 3)) AS Margin,
+                    CAST(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss AS DECIMAL(18, 3)) AS Win_Loss,
+                    CAST(R.Offense AS DECIMAL(18, 3)) AS Offense,
+                    CAST(R.Defense AS DECIMAL(18, 3)) AS Defense,
+                    C.Games AS Games_Played
                 FROM HS_Rankings R
-                INNER JOIN (
-                    SELECT TeamName, Season, COUNT(*) AS GamesPlayed
-                    FROM (
-                        SELECT Home AS TeamName, Season FROM HS_Scores WHERE Home IS NOT NULL
-                        UNION ALL
-                        SELECT Visitor AS TeamName, Season FROM HS_Scores WHERE Visitor IS NOT NULL
-                    ) AS AllGames
-                    GROUP BY TeamName, Season
-                ) G ON R.Home = G.TeamName AND R.Season = G.Season
+                INNER JOIN HS_TeamSeason_Connectivity C ON C.Season = R.Season AND C.Team = R.Home AND C.Eligible = 1
                 WHERE R.Week = 52
-                  AND ((R.Season < 1950 AND G.GamesPlayed >= 5) OR (R.Season >= 1950 AND G.GamesPlayed >= 8))
-                ORDER BY Combined DESC
+                  AND ((R.Season < 1950 AND C.Games >= 5) OR (R.Season >= 1950 AND C.Games >= 8))
+                ORDER BY C.Adjusted_Rating DESC
             """
             params = ()
              
@@ -247,28 +227,16 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
                 SELECT TOP 5000
                     R.Home AS Program,
                     COUNT(DISTINCT R.Season) AS Seasons,
-                    AVG(
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score * 0.723930098938845) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss * 0.766431120247001) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Log_Score * 0.790878711628496)
-                    ) AS Combined,
-                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss) AS Margin,
-                    AVG(R.Max_Min_Margin) AS Win_Loss,
-                    AVG(R.Defense) AS Offense,
-                    AVG(R.Offense) AS Defense
+                    AVG(R.Combined_Rating) AS Combined,
+                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score) AS Margin,
+                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss) AS Win_Loss,
+                    AVG(R.Offense) AS Offense,
+                    AVG(R.Defense) AS Defense
                 FROM HS_Rankings R
-                INNER JOIN (
-                    SELECT TeamName, Season, COUNT(*) AS GamesPlayed
-                    FROM (
-                        SELECT Home AS TeamName, Season FROM HS_Scores WHERE Home IS NOT NULL
-                        UNION ALL
-                        SELECT Visitor AS TeamName, Season FROM HS_Scores WHERE Visitor IS NOT NULL
-                    ) AS AllGames
-                    GROUP BY TeamName, Season
-                ) G ON R.Home = G.TeamName AND R.Season = G.Season
+                INNER JOIN HS_TeamSeason_Connectivity C ON C.Season = R.Season AND C.Team = R.Home AND C.Eligible = 1
                 WHERE R.Season >= ? AND R.Season <= ?
                   AND R.Week = 52
-                  AND ((R.Season < 1950 AND G.GamesPlayed >= 5) OR (R.Season >= 1950 AND G.GamesPlayed >= 8))
+                  AND ((R.Season < 1950 AND C.Games >= 5) OR (R.Season >= 1950 AND C.Games >= 8))
                 GROUP BY R.Home
                 HAVING COUNT(DISTINCT R.Season) >= {min_seasons}
                 ORDER BY Combined DESC
@@ -283,27 +251,15 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
                 SELECT TOP 5000
                     R.Home AS Program,
                     COUNT(DISTINCT R.Season) AS Seasons,
-                    AVG(
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score * 0.723930098938845) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss * 0.766431120247001) +
-                        (R.Avg_Of_Avg_Of_Home_Modified_Log_Score * 0.790878711628496)
-                    ) AS Combined,
-                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss) AS Margin,
-                    AVG(R.Max_Min_Margin) AS Win_Loss,
-                    AVG(R.Defense) AS Offense,
-                    AVG(R.Offense) AS Defense
+                    AVG(R.Combined_Rating) AS Combined,
+                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score) AS Margin,
+                    AVG(R.Avg_Of_Avg_Of_Home_Modified_Score_Win_Loss) AS Win_Loss,
+                    AVG(R.Offense) AS Offense,
+                    AVG(R.Defense) AS Defense
                 FROM HS_Rankings R
-                INNER JOIN (
-                    SELECT TeamName, Season, COUNT(*) AS GamesPlayed
-                    FROM (
-                        SELECT Home AS TeamName, Season FROM HS_Scores WHERE Home IS NOT NULL
-                        UNION ALL
-                        SELECT Visitor AS TeamName, Season FROM HS_Scores WHERE Visitor IS NOT NULL
-                    ) AS AllGames
-                    GROUP BY TeamName, Season
-                ) G ON R.Home = G.TeamName AND R.Season = G.Season
+                INNER JOIN HS_TeamSeason_Connectivity C ON C.Season = R.Season AND C.Team = R.Home AND C.Eligible = 1
                 WHERE R.Week = 52
-                  AND ((R.Season < 1950 AND G.GamesPlayed >= 5) OR (R.Season >= 1950 AND G.GamesPlayed >= 8))
+                  AND ((R.Season < 1950 AND C.Games >= 5) OR (R.Season >= 1950 AND C.Games >= 8))
                 GROUP BY R.Home
                 HAVING COUNT(DISTINCT R.Season) >= {min_seasons}
                 ORDER BY Combined DESC
@@ -351,8 +307,7 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
 
         # --- COLUMN MAPPING LOGIC ---
         # Programs have swapped columns in SQL output (same issue as state programs)
-        if 'program' in mode:
-            # SWAPPED MAPPING FOR PROGRAMS
+        if False:  # 2026-12-16: queries now return correct columns; old swap disabled
             combined_val = get_stat_value(rank_row, ['combined'])
             margin_val   = get_stat_value(rank_row, ['win_loss'])  # Win/Loss → Margin
             win_loss_val = get_stat_value(rank_row, ['margin'])    # Margin → Win/Loss
@@ -387,6 +342,8 @@ def process_global_data(cursor, meta_lookup, mode, decade_start=None, min_season
         if 'teams' in mode:
             item['season'] = get_int_value(rank_row, ['season', 'year'], 0)
             item['games_played'] = get_int_value(rank_row, ['games_played', 'gamesplayed'], 0)
+            item['adjusted'] = get_stat_value(rank_row, ['adjusted'])
+            item['se'] = get_stat_value(rank_row, ['se'])
         else:
             item['seasons'] = get_int_value(rank_row, ['seasons'], 0)
 

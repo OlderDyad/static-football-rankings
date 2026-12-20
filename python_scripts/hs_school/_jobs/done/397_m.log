@@ -1,0 +1,33 @@
+
+>>> move-team ND --from "Grafton-Saint Thomas (ND)" --to "Grafton (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+
+MOVE Grafton-Saint Thomas (ND) -> Grafton (ND), seasons 2021-2021 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1202.csv
+ move_by_season: 110 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1202.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "Velva-Sawyer (ND)" --to "Velva-Garrison (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+
+MOVE Velva-Sawyer (ND) -> Velva-Garrison (ND), seasons 2021-2021 - COMMIT
+ move_games: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1202.csv
+ move_by_season: 12 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1202.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  1      1                  None
+
+>>> dedup ND --commit
+
+DEDUP v4 ND - COMMIT
+ dedup_archive: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_COMMITTED_20261217_1203.csv
+ dedup_review: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_COMMITTED_20261217_1203.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_COMMITTED_20261217_1203.csv
+   Mode       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID                               
+   COMMITTED  ND     38909         5                    3                DA56DA6A-2002-4EB6-B13A-F418717F6440
+
+>>> query ND nd22check_21.sql
+
+QUERY nd22check_21 (2 result sets)
+ set 1: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_21_1_20261217_1203.csv
+ set 2: 11 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_21_2_20261217_1203.csv
+
+=== OK 2026-12-17 12:03:11

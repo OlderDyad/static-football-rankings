@@ -1,0 +1,7 @@
+move-team ND --from "Steele Kidder County co-op [Steele-Dawson-Tappen] (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+move-team ND --from "Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND)" --to "North Prairie co-op (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+move-team ND --from "Ellendale-Edgeley-Kulm-Montpelier (ND)" --to "Ellendale-Edgeley-Kulm (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+move-team ND --from "Parshall (ND)" --to "Parshall-White Shield (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+dedup ND --commit
+query ND nd22check.sql

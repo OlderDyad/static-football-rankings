@@ -1,0 +1,14 @@
+move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Grafton-Saint Thomas (ND)" --to "Grafton (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Cooperstown Griggs County (ND)" --to "Griggs-Barnes County [Griggs County Central-North Central-Wimbledon-Courtenay-Midkota] (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Lakota-Dakota Prairie (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Park River-Fordville-Lankin-Valley-Edinburg (ND)" --to "Park River (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team SD --from "Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD)" --to "Rosholt Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD)" --seasons 1877-2026 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Trenton (ND)" --to "Trenton-Trinity Christian (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Central McLean co-op [Underwood-Turtle Lake-Mercer] (ND)" --to "Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Velva (ND)" --to "Velva-Garrison (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+move-team ND --from "Watford City-Johnson Corners Christian Academy (ND)" --to "Watford City-Alexander-Johnson Corners Christian Academy (ND)" --seasons 2019-2019 --reason "ND 19-20 re-import: same team under two names" --commit
+dedup ND --commit
+query ND nd22check_19.sql
+query ND nd22check_20.sql
+query ND cand19.sql

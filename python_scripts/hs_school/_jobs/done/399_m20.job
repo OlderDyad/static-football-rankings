@@ -1,0 +1,12 @@
+move-team ND --from "Leeds Benson County [Leeds-Maddock] (ND)" --to "Benson County [Leeds-Maddock] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Grafton-Saint Thomas (ND)" --to "Grafton (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Cooperstown Griggs County (ND)" --to "Griggs-Barnes County [Griggs County Central-North Central-Wimbledon-Courtenay-Midkota] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Steele Kidder County co-op [Steele-Dawson-Tappen] (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Lakota-Dakota Prairie (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND)" --to "North Prairie co-op (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+move-team ND --from "Milbank (ND)" --to "Milbank (SD)" --seasons 1877-2026 --reason "Milbank is in SD" --commit
+move-team SD --from "Wahpeton (SD)" --to "Wahpeton (ND)" --seasons 1877-2026 --reason "Wahpeton is in ND" --commit
+dedup ND --commit
+query ND nd22check_20.sql
+query ND cand20.sql

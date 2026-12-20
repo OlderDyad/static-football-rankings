@@ -1,0 +1,9 @@
+move-team ND --from "Carrington-Pingree-Buchanan (ND)" --to "Carrington-Pingree-Buchanan-Kensal-Sykeston (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "Steele Kidder County co-op [Steele-Dawson-Tappen] (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND)" --to "North Prairie co-op (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "Park River-Fordville-Lankin-Valley-Edinburg (ND)" --to "Park River (ND)" --seasons 2021-2021 --reason "ND 21-22 re-import: same team under two names" --commit
+move-team ND --from "St. John (ND)" --to "Saint John (ND)" --seasons 1877-2026 --reason "ND 21-22 re-import: same team under two names" --commit
+dedup ND --commit
+query ND nd22check_21.sql
+query ND cand21.sql

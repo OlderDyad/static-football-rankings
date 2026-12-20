@@ -1,0 +1,26 @@
+query ND warwick.sql
+move-team ND --from "Legacy (ND)" --to "Bismarck Legacy (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "BC (CO-OP) (ND)" --to "Bowman County co-op [Bowman-Scranton] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "NS (CO-OP) (ND)" --to "Cando North Star-Starkweather (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "CEBTT (CO-OP) (ND)" --to "Cheyenne-Eagle Butte (SD)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "GCCM (CO-OP) (ND)" --to "Cooperstown Griggs County (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Fargo Shanley Oak (ND)" --to "Fargo Shanley (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Four Winds (ND)" --to "Fort Totten Four Winds-Warwick (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "KC (CO-OP) (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "LHMBSZ (CO-OP) (ND)" --to "Linton Hazelton (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "MPCGFS (CO-OP) (ND)" --to "Mayville-Portland (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Sargent County (ND)" --to "Milnor-North Sargent-Sargent Central (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Bishop Ryan (ND)" --to "Minot Bishop Ryan (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Nedrose (ND)" --to "Minot Nedrose (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "South Prairie-Max (ND)" --to "Minot South Prairie-Max (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "NC (CO-OP) (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "NRSM (CO-OP) (ND)" --to "New Rockford-Sheyenne (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "White Shield (ND)" --to "Roseglen White Shield (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Maple Valley-Hope-Page (ND)" --to "Tower City Maple Valley-Hope-Page (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Central McLean co-op [Underwood-Turtle Lake-Mercer] (ND)" --to "Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "VGDA (CO-OP) (ND)" --to "Velva-Garrison (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "NB (CO-OP) (ND)" --to "Walhalla North Border co-op [Walhalla-Pembina] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Sheyenne (ND)" --to "West Fargo Sheyenne (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+move-team ND --from "Warwick Warwick (ND)" --to "Fort Totten Four Winds-Warwick (ND)" --seasons 1877-2026 --reason "garbled MaxPreps mapping name" --commit
+dedup ND --commit
+query ND nd_gpt2.sql

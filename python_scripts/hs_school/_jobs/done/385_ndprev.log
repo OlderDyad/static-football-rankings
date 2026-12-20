@@ -1,0 +1,19 @@
+
+>>> dedup ND
+
+DEDUP v4 ND - PREVIEW (nothing changed)
+ dedup_archive: 0 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_20261217_0950.csv
+ dedup_review: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_20261217_0950.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_20261217_0950.csv
+   Mode                       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID
+   PREVIEW (nothing changed)  ND     38932         0                    1                None 
+
+>>> same-score-fix ND
+ 2478 manual decisions from C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_same_score_decisions.csv
+
+SAME-SCORE DOUBLE-BOOKINGS ND - PREVIEW (nothing changed)
+ 200 pairs {'DROP B': 17, 'DROP A': 13, 'UNDECIDED': 170} -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_same_score_20261217_0951.csv
+   Status                     Archived  RunID  Err 
+   PREVIEW (nothing changed)  30        None   None
+
+=== OK 2026-12-17 09:51:01

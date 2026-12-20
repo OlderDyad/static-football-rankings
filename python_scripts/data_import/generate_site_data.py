@@ -200,7 +200,8 @@ def process_state_data(cursor, state, mode):
         # NOTE: Based on your observation, columns are swapped in the SP output for Programs
         # We manually swap them here to correct the JSON output
         
-        if mode == 'programs':
+        if False:  # 2026-12-16: GetProgramsByState was fixed; the old manual swap made Margin/Win-Loss and Offense/Defense swapped on state program pages
+
              # SWAPPED MAPPING FOR PROGRAMS
              combined_val = get_stat_value(rank_row, ['combined', 'combined_score'])
              margin_val   = get_stat_value(rank_row, ['win_loss', 'win_loss_pct']) # Win/Loss -> Margin
@@ -236,6 +237,8 @@ def process_state_data(cursor, state, mode):
         if mode == 'teams':
             item['season'] = get_int_value(rank_row, ['season', 'year'], 0)
             item['games_played'] = get_int_value(rank_row, ['games_played', 'gamesplayed'], 0)
+            item['adjusted'] = get_stat_value(rank_row, ['adjusted'])
+            item['se'] = get_stat_value(rank_row, ['se'])
             # TEAM PAGE LINK FIELDS
             item['hasTeamPage'] = get_int_value(rank_row, ['hasteampage'], 0) == 1
             item['teamPageUrl'] = get_string_value(rank_row, ['teampageurl'], '')

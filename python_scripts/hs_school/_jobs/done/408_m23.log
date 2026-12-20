@@ -1,0 +1,205 @@
+
+>>> query ND warwick.sql
+
+QUERY warwick (1 result sets)
+ set 1: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_warwick_1_20261218_1026.csv
+
+>>> move-team ND --from "Legacy (ND)" --to "Bismarck Legacy (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Legacy (ND) -> Bismarck Legacy (ND), seasons 2023-2023 - COMMIT
+ move_games: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1026.csv
+ move_by_season: 13 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1026.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  7      1                  None
+
+>>> move-team ND --from "BC (CO-OP) (ND)" --to "Bowman County co-op [Bowman-Scranton] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE BC (CO-OP) (ND) -> Bowman County co-op [Bowman-Scranton] (ND), seasons 2023-2023 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1026.csv
+ move_by_season: 30 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1026.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "NS (CO-OP) (ND)" --to "Cando North Star-Starkweather (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE NS (CO-OP) (ND) -> Cando North Star-Starkweather (ND), seasons 2023-2023 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1027.csv
+ move_by_season: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1027.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "CEBTT (CO-OP) (ND)" --to "Cheyenne-Eagle Butte (SD)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE CEBTT (CO-OP) (ND) -> Cheyenne-Eagle Butte (SD), seasons 2023-2023 - COMMIT
+ move_games: 2 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1027.csv
+ move_by_season: 68 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1027.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  2      1                  None
+
+>>> move-team ND --from "GCCM (CO-OP) (ND)" --to "Cooperstown Griggs County (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE GCCM (CO-OP) (ND) -> Cooperstown Griggs County (ND), seasons 2023-2023 - COMMIT
+ move_games: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1027.csv
+ move_by_season: 33 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1027.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  5      1                  None
+
+>>> move-team ND --from "Fargo Shanley Oak (ND)" --to "Fargo Shanley (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Fargo Shanley Oak (ND) -> Fargo Shanley (ND), seasons 2023-2023 - COMMIT
+ move_games: 11 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1027.csv
+ move_by_season: 80 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1027.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  11     1                  None
+
+>>> move-team ND --from "Four Winds (ND)" --to "Fort Totten Four Winds-Warwick (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Four Winds (ND) -> Fort Totten Four Winds-Warwick (ND), seasons 2023-2023 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1028.csv
+ move_by_season: 30 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1028.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "KC (CO-OP) (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE KC (CO-OP) (ND) -> Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND), seasons 2023-2023 - COMMIT
+ move_games: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1028.csv
+ move_by_season: 18 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1028.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  5      1                  None
+
+>>> move-team ND --from "LHMBSZ (CO-OP) (ND)" --to "Linton Hazelton (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE LHMBSZ (CO-OP) (ND) -> Linton Hazelton (ND), seasons 2023-2023 - COMMIT
+ move_games: 6 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1028.csv
+ move_by_season: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1028.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  6      1                  None
+
+>>> move-team ND --from "MPCGFS (CO-OP) (ND)" --to "Mayville-Portland (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE MPCGFS (CO-OP) (ND) -> Mayville-Portland (ND), seasons 2023-2023 - COMMIT
+ move_games: 8 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1028.csv
+ move_by_season: 26 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1028.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  8      1                  None
+
+>>> move-team ND --from "Sargent County (ND)" --to "Milnor-North Sargent-Sargent Central (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Sargent County (ND) -> Milnor-North Sargent-Sargent Central (ND), seasons 2023-2023 - COMMIT
+ move_games: 6 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1029.csv
+ move_by_season: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1029.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  6      1                  None
+
+>>> move-team ND --from "Bishop Ryan (ND)" --to "Minot Bishop Ryan (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Bishop Ryan (ND) -> Minot Bishop Ryan (ND), seasons 2023-2023 - COMMIT
+ move_games: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1029.csv
+ move_by_season: 64 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1029.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  3      1                  None
+
+>>> move-team ND --from "Nedrose (ND)" --to "Minot Nedrose (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Nedrose (ND) -> Minot Nedrose (ND), seasons 2023-2023 - COMMIT
+ move_games: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1029.csv
+ move_by_season: 11 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1029.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  3      1                  None
+
+>>> move-team ND --from "South Prairie-Max (ND)" --to "Minot South Prairie-Max (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE South Prairie-Max (ND) -> Minot South Prairie-Max (ND), seasons 2023-2023 - COMMIT
+ move_games: 2 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1029.csv
+ move_by_season: 10 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1029.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  2      1                  None
+
+>>> move-team ND --from "NC (CO-OP) (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE NC (CO-OP) (ND) -> Nelson County co-op [Lakota-Dakota Prairie] (ND), seasons 2023-2023 - COMMIT
+ move_games: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1029.csv
+ move_by_season: 18 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1029.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  3      1                  None
+
+>>> move-team ND --from "NRSM (CO-OP) (ND)" --to "New Rockford-Sheyenne (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE NRSM (CO-OP) (ND) -> New Rockford-Sheyenne (ND), seasons 2023-2023 - COMMIT
+ move_games: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1030.csv
+ move_by_season: 24 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1030.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  5      1                  None
+
+>>> move-team ND --from "White Shield (ND)" --to "Roseglen White Shield (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE White Shield (ND) -> Roseglen White Shield (ND), seasons 2023-2023 - COMMIT
+ move_games: 2 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1030.csv
+ move_by_season: 20 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1030.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  2      1                  None
+
+>>> move-team ND --from "Maple Valley-Hope-Page (ND)" --to "Tower City Maple Valley-Hope-Page (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Maple Valley-Hope-Page (ND) -> Tower City Maple Valley-Hope-Page (ND), seasons 2023-2023 - COMMIT
+ move_games: 6 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1030.csv
+ move_by_season: 53 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1030.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  6      1                  None
+
+>>> move-team ND --from "Central McLean co-op [Underwood-Turtle Lake-Mercer] (ND)" --to "Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Central McLean co-op [Underwood-Turtle Lake-Mercer] (ND) -> Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND), seasons 2023-2023 - COMMIT
+ move_games: 8 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1030.csv
+ move_by_season: 20 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1030.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  8      1                  None
+
+>>> move-team ND --from "VGDA (CO-OP) (ND)" --to "Velva-Garrison (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE VGDA (CO-OP) (ND) -> Velva-Garrison (ND), seasons 2023-2023 - COMMIT
+ move_games: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1030.csv
+ move_by_season: 19 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1030.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  5      1                  None
+
+>>> move-team ND --from "NB (CO-OP) (ND)" --to "Walhalla North Border co-op [Walhalla-Pembina] (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE NB (CO-OP) (ND) -> Walhalla North Border co-op [Walhalla-Pembina] (ND), seasons 2023-2023 - COMMIT
+ move_games: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1031.csv
+ move_by_season: 26 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1031.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  5      1                  None
+
+>>> move-team ND --from "Sheyenne (ND)" --to "West Fargo Sheyenne (ND)" --seasons 2023-2023 --reason "ND 23-24 re-import: same team under two names (old import abbreviation -> MaxPreps mapped name)" --commit
+
+MOVE Sheyenne (ND) -> West Fargo Sheyenne (ND), seasons 2023-2023 - COMMIT
+ move_games: 8 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1031.csv
+ move_by_season: 24 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1031.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  8      1                  None
+
+>>> move-team ND --from "Warwick Warwick (ND)" --to "Fort Totten Four Winds-Warwick (ND)" --seasons 1877-2026 --reason "garbled MaxPreps mapping name" --commit
+
+MOVE Warwick Warwick (ND) -> Fort Totten Four Winds-Warwick (ND), seasons 1877-2026 - COMMIT
+ move_games: 21 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1031.csv
+ move_by_season: 30 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1031.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  21     1                  None
+
+>>> dedup ND --commit
+
+DEDUP v4 ND - COMMIT
+ dedup_archive: 94 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_COMMITTED_20261218_1031.csv
+ dedup_review: 271 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_COMMITTED_20261218_1031.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_COMMITTED_20261218_1031.csv
+   Mode       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID                               
+   COMMITTED  ND     39784         94                   271              31B2CDD8-A51B-4C57-ACBF-AFEA3F848494
+
+>>> query ND nd_gpt2.sql
+
+QUERY nd_gpt2 (1 result sets)
+ set 1: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd_gpt2_1_20261218_1031.csv
+
+=== OK 2026-12-18 10:31:57

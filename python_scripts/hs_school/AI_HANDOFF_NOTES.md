@@ -388,3 +388,31 @@ Next state on the road map: **NC**, then OK, TN, OR, IA, then OH, MI, IL. Ask Da
 - Finding: in most flagged seasons the WHOLE state's average rating jumps vs ±3 seasons (ND 2022 +32, SD 2003 +22, HI 2012 +22, MO 1928 +34, IL 1920 +17, MN 1929 +17, ND 1926 +40) while interstate links are few. So the cause is mostly a "floating" state level, not one team's typo.
 - Concrete data errors found so far: SD 2003 Britton-Hecla vs Oakes (ND) entered twice (newspapers + "Britton-Helca" typo alias); Menno (SD) vs Cheyenne Wells (CO) and Holly (CO) both on 2003-11-15 (impossible); "Rapid City Stevens JV (SD)" JV team in data; ND 2022 Bardstown Nelson County (KY) 2-0 Inkster Midway-Minto (ND) (false opponent); HI 2012 Damien 78-0 vs both "Vacaville (CA)" and "Vacaville Christian (CA)" (duplicate, wrong school); MO 1928 Tarkio vs Nebraska Wesleyan University (college).
 - Pending David: approve fixes; decide methodology option for floating states (e.g., min games for all-time list, or shrink a state-season's level toward its neighbors when interstate links are few).
+
+## 2026-12-16 — End-of-season tidy-up
+- Program pages: generate_site_data.py (data_import) had an old manual swap for programs (Margin<->Win/Loss, Offense<->Defense) left over after GetProgramsByState was fixed -> double swap. Disabled (if False); backup generate_site_data_before_program_swap_fix.py.bak. Takes effect on next run_update_cycle.ps1.
+- Bakersfield JV 1929 #3 all-time: 1929 Bakersfield JV / Maricopa / Taft JV played only each other (classmates yearbook) -> 3-team island, level set only by seed.
+- Network islands: union-find on every season's games (US/US_off_main_network_team_seasons.csv, US/US_network_components_by_season.csv). 77,241 team-seasons are not connected to the season's main network; 30 of the all-time top 100 and 274 of the top 1000 (CR) are such islands. Decision pending with David: flag/exclude islands from lists; exclude JV/Frosh names (4,031 names, ~31.5k games) from published lists.
+
+## 2026-12-17 — Home-field advantage audit
+- Rating loop (CalculateRankings_v4_Optimized -> Loop_Query_Step_6..1 -> GetScores): [Adjusted Margin] = s.Margin, i.e. NO home-field adjustment. Coefficients.Home_Field_Adv_Margin (1.4) is only used by ScoresWinLoss -> ScoresWinLossResults, which the loop does not read.
+- Offense/Defense use Adj Home Score = Home_Score - 1.375 and Adj Visitor Score = Visitor_Score + 1.375 (2.75 split) for every game, neutral or not.
+- Loop step is damped: performance = (TeamRating + OppRating +/- margin)/2, same fixed point as Opp + margin, but converges at half speed (relevant to the 2048-loop cap).
+- HS_Scores.Neutral unreliable: 2025 = NULL for 82,632 of 82,666; older seasons mostly Neutral=1 (yearbook/newspaper imports default True).
+- Measured: home teams beat the week-52 margin-rating difference by 1.57 pts (2010-24, Neutral=0, 1.19M games, RMSE 12.97). Top 100 tracker's 1.6 is correct for lines. About page updated to say ratings use raw margins.
+- Option for later (David's call): apply HFA in GetScores once Neutral flags are cleaned (needs full re-rate).
+- 2026-12-17 (later): David committed: Coefficients.Home_Field_Adv_Margin = 1.6; GetScores now subtracts HFA from [Adjusted Margin] (and HFA/2 each way in Adj Home/Visitor Score) only when LeagueType = '1' AND Neutral = 0; 2025 MaxPreps + MHSAA Neutral NULL -> 0 (81,537 rows). College unaffected. First used by the end-of-season full re-rate; re-measure home edge afterwards. About page updated.
+
+## 2026-12-17 — ND 22-23 MaxPreps re-import (batch 57)
+- Old ND 2017-2023 data incomplete (avg ~7 games/team, 40+ teams <7) vs 2016/2024+ (~9).
+- URL_ProperName_Mapping had short/garbled ProperNames for 25 ND/SD schools (e.g. "Center St. anton", "Rosholt Tri St. ate", "Grand Forks Grand Forks") used by the current scraper too -> moved to established names all seasons (Shanley 2022 only) and remapped URLs (job 388). 18 unmapped ND URLs added by David; 2 left (hettinger-county-night-hawks, tower-city/maple-river).
+- Dedup archived 125 + 7; 2022-only merges for Kidder County, North Prairie, Parshall, Shanley; EEK-Montpelier -> EEK all seasons.
+- Bardstown Nelson County (KY) 2-0 Midway-Minto: MaxPreps links the forfeit to the KY school; archived again (will return on every re-import).
+- ND 2022 now 105 teams, 8.6 games/team, 19 under 7 (was 107 / 7.1 / 47). Next: 21-22, 20-21, 19-20, 18-19, 17-18, 23-24.
+
+## 2026-12-18 — ND MaxPreps re-import 2004-2023 complete (batches 57-76)
+- reimport_state.py (data_import) runs scraper v2 + finalize for many seasons; --refinalize after new URL mappings.
+- Name merges: old macro/abbreviated names -> MaxPreps mapped names per season (131 moves 2004-2019 + 2023 set); Fargo Shanley (not Shanley Oak) 2004-2022; Britton-Hecla, Warwick (ND) garbled-name fixes. Warwick is a separate team from Four Winds-Warwick 2023-2026 (merge reverted).
+- 102 + 89 URL mappings via date+score vote against existing games (ND/ND_unmatched_url_candidates.csv). Hettinger County Night Hawks = Hettinger-Scranton.
+- Dedup archived 125+7+27+5+43+48+800+94.
+- ND games/team now 9-10 (2004-2019), 8.2 (2020 COVID), 8.6-8.8 (2021-2023), 9+ (2024-26).

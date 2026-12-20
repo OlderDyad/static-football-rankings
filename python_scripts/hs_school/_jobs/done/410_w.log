@@ -1,0 +1,18 @@
+
+>>> move-team ND --from "Warwick Warwick (ND)" --to "Warwick (ND)" --seasons 1877-2026 --reason "garbled MaxPreps mapping name" --commit
+
+MOVE Warwick Warwick (ND) -> Warwick (ND), seasons 1877-2026 - COMMIT
+ move_games: 21 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261218_1033.csv
+ move_by_season: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261218_1033.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  21     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/warwick/warwick-warriors/football/schedule/" --to "Warwick (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/warwick/warwick-warriors/football/schedule/ -> Warwick (ND) - COMMIT
+   URL                                       ProperName            Team_ID  NewProperName  NewTeam_ID
+   https://www.maxpreps.com/nd/warwick/warw  Warwick Warwick (ND)  13603    Warwick (ND)   56145     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+=== OK 2026-12-18 10:33:09

@@ -1,0 +1,94 @@
+
+>>> move-team ND --from "Leeds Benson County [Leeds-Maddock] (ND)" --to "Benson County [Leeds-Maddock] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Leeds Benson County [Leeds-Maddock] (ND) -> Benson County [Leeds-Maddock] (ND), seasons 2020-2020 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 14 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Fargo Shanley (ND) -> Fargo Shanley Oak (ND), seasons 2020-2020 - COMMIT
+ move_games: 8 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 80 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  8      1                  None
+
+>>> move-team ND --from "Grafton-Saint Thomas (ND)" --to "Grafton (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Grafton-Saint Thomas (ND) -> Grafton (ND), seasons 2020-2020 - COMMIT
+ move_games: 6 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 110 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  6      1                  None
+
+>>> move-team ND --from "Cooperstown Griggs County (ND)" --to "Griggs-Barnes County [Griggs County Central-North Central-Wimbledon-Courtenay-Midkota] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Cooperstown Griggs County (ND) -> Griggs-Barnes County [Griggs County Central-North Central-Wimbledon-Courtenay-Midkota] (ND), seasons 2020-2020 - COMMIT
+ move_games: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 38 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  7      1                  None
+
+>>> move-team ND --from "Steele Kidder County co-op [Steele-Dawson-Tappen] (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Steele Kidder County co-op [Steele-Dawson-Tappen] (ND) -> Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND), seasons 2020-2020 - COMMIT
+ move_games: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 17 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  7      1                  None
+
+>>> move-team ND --from "Lakota-Dakota Prairie (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Lakota-Dakota Prairie (ND) -> Nelson County co-op [Lakota-Dakota Prairie] (ND), seasons 2020-2020 - COMMIT
+ move_games: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 9 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  3      1                  None
+
+>>> move-team ND --from "Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND)" --to "North Prairie co-op (ND)" --seasons 2020-2020 --reason "ND 20-21 re-import: same team under two names" --commit
+
+MOVE Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND) -> North Prairie co-op (ND), seasons 2020-2020 - COMMIT
+ move_games: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 16 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  7      1                  None
+
+>>> move-team ND --from "Milbank (ND)" --to "Milbank (SD)" --seasons 1877-2026 --reason "Milbank is in SD" --commit
+
+MOVE Milbank (ND) -> Milbank (SD), seasons 1877-2026 - COMMIT
+ move_games: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 103 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  1      1                  None
+
+>>> move-team SD --from "Wahpeton (SD)" --to "Wahpeton (ND)" --seasons 1877-2026 --reason "Wahpeton is in ND" --commit
+
+MOVE Wahpeton (SD) -> Wahpeton (ND), seasons 1877-2026 - COMMIT
+ move_games: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\SD\SD_move_games_COMMITTED_20261217_1346.csv
+ move_by_season: 103 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\SD\SD_move_by_season_COMMITTED_20261217_1346.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  1      1                  None
+
+>>> dedup ND --commit
+
+DEDUP v4 ND - COMMIT
+ dedup_archive: 43 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_COMMITTED_20261217_1347.csv
+ dedup_review: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_COMMITTED_20261217_1347.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_COMMITTED_20261217_1347.csv
+   Mode       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID                               
+   COMMITTED  ND     39004         43                   4                425CF7F9-BE26-44F1-BD58-EC80488EB8CB
+
+>>> query ND nd22check_20.sql
+
+QUERY nd22check_20 (2 result sets)
+ set 1: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_20_1_20261217_1347.csv
+ set 2: 24 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_20_2_20261217_1347.csv
+
+>>> query ND cand20.sql
+
+QUERY cand20 (1 result sets)
+ set 1: 18 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_cand20_1_20261217_1347.csv
+
+=== OK 2026-12-17 13:47:24

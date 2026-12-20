@@ -1,0 +1,394 @@
+
+>>> move-team ND --from "Bowman County co-op [Bowman-Rhame-Scranton] (ND)" --to "Bowman County co-op [Bowman-Scranton] (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Bowman County co-op [Bowman-Rhame-Scranton] (ND) -> Bowman County co-op [Bowman-Scranton] (ND), seasons 1877-2026 - COMMIT
+ move_games: 66 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 29 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  66     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/bowman/bowman-county-co-op-bowman-scranton-bulldogs/football/schedule/" --to "Bowman County co-op [Bowman-Scranton] (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/bowman/bowman-county-co-op-bowman-scranton-bulldogs/football/schedule/ -> Bowman County co-op [Bowman-Scranton] (ND) - COMMIT
+   URL                                       ProperName                                Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/nd/bowman/bowma  Bowman County co-op [Bowman-Rhame-Scrant  59836    Bowman County co-op [Bowman-Scranton] (N  59837     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Center St. anton (ND)" --to "Center-Stanton (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Center St. anton (ND) -> Center-Stanton (ND), seasons 1877-2026 - COMMIT
+ move_games: 26 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 24 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  26     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/center/center-stanton-wildcats/football/schedule/" --to "Center-Stanton (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/center/center-stanton-wildcats/football/schedule/ -> Center-Stanton (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName        NewTeam_ID
+   https://www.maxpreps.com/nd/center/cente  Center St. anton (ND)  27015    Center-Stanton (ND)  60366     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --to "Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND) -> Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND), seasons 1877-2026 - COMMIT
+ move_games: 6 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  6      1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/turtle-lake/central-mclean-turtle-lake-mercer-underwood-mcclusky-cougars/football/schedule/" --to "Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/turtle-lake/central-mclean-turtle-lake-mercer-underwood-mcclusky-cougars/football/schedule/ -> Turtle Lake Central McLean [Turtle Lake-Mercer-Underwood-McClusky] (ND) - COMMIT
+   URL                                       ProperName                                Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/nd/turtle-lake/  Central McLean [Turtle Lake-Mercer-Under  39110    Turtle Lake Central McLean [Turtle Lake-  16868     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Edgeley Ellendale Edgeley (ND)" --to "Ellendale-Edgeley-Kulm (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Edgeley Ellendale Edgeley (ND) -> Ellendale-Edgeley-Kulm (ND), seasons 1877-2026 - COMMIT
+ move_games: 36 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 14 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  36     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/edgeley/ellendale-edgeley-kulm/football/schedule/" --to "Ellendale-Edgeley-Kulm (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/edgeley/ellendale-edgeley-kulm/football/schedule/ -> Ellendale-Edgeley-Kulm (ND) - COMMIT
+   URL                                       ProperName                      Team_ID  NewProperName                NewTeam_ID
+   https://www.maxpreps.com/nd/edgeley/elle  Edgeley Ellendale Edgeley (ND)  46834    Ellendale-Edgeley-Kulm (ND)  7761      
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Elgin Grant County (ND)" --to "Grant County co-op [Carson-Elgin-New Leipzig]-Flasher (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Elgin Grant County (ND) -> Grant County co-op [Carson-Elgin-New Leipzig]-Flasher (ND), seasons 1877-2026 - COMMIT
+ move_games: 36 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 13 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  36     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/elgin/grant-county-co-op-carson-elgin-new-leipzig-flasher-storm/football/schedule/" --to "Grant County co-op [Carson-Elgin-New Leipzig]-Flasher (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/elgin/grant-county-co-op-carson-elgin-new-leipzig-flasher-storm/football/schedule/ -> Grant County co-op [Carson-Elgin-New Leipzig]-Flasher (ND) - COMMIT
+   URL                                       ProperName               Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/nd/elgin/grant-  Elgin Grant County (ND)  23774    Grant County co-op [Carson-Elgin-New Lei  62623     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Fargo Shanley (ND) -> Fargo Shanley Oak (ND), seasons 2022-2022 - COMMIT
+ move_games: 11 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 80 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  11     1                  None
+
+>>> move-team ND --from "Grand Forks Grand Forks (ND)" --to "Grand Forks Central (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Grand Forks Grand Forks (ND) -> Grand Forks Central (ND), seasons 1877-2026 - COMMIT
+ move_games: 39 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0954.csv
+ move_by_season: 115 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0954.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  39     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/grand-forks/grand-forks-central-knights/football/schedule/" --to "Grand Forks Central (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/grand-forks/grand-forks-central-knights/football/schedule/ -> Grand Forks Central (ND) - COMMIT
+   URL                                       ProperName                    Team_ID  NewProperName             NewTeam_ID
+   https://www.maxpreps.com/nd/grand-forks/  Grand Forks Grand Forks (ND)  18064    Grand Forks Central (ND)  62583     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Harvey Fessenden (ND)" --to "Harvey-Fessenden-Bowdon (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Harvey Fessenden (ND) -> Harvey-Fessenden-Bowdon (ND), seasons 1877-2026 - COMMIT
+ move_games: 41 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 16 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  41     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/harvey/harvey-fessenden-bowdon-hornets/football/schedule/" --to "Harvey-Fessenden-Bowdon (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/harvey/harvey-fessenden-bowdon-hornets/football/schedule/ -> Harvey-Fessenden-Bowdon (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName                 NewTeam_ID
+   https://www.maxpreps.com/nd/harvey/harve  Harvey Fessenden (ND)  37547    Harvey-Fessenden-Bowdon (ND)  62921     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Jamestown-Medina (ND)" --to "Jamestown-Medina-Montpelier (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Jamestown-Medina (ND) -> Jamestown-Medina-Montpelier (ND), seasons 1877-2026 - COMMIT
+ move_games: 40 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  40     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/jamestown/jamestown-bluejays/football/schedule/" --to "Jamestown-Medina-Montpelier (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/jamestown/jamestown-bluejays/football/schedule/ -> Jamestown-Medina-Montpelier (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName                     NewTeam_ID
+   https://www.maxpreps.com/nd/jamestown/ja  Jamestown-Medina (ND)  23425    Jamestown-Medina-Montpelier (ND)  63501     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Kenmare Bowbells (ND)" --to "Kenmare-Bowbells-Burke Central (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Kenmare Bowbells (ND) -> Kenmare-Bowbells-Burke Central (ND), seasons 1877-2026 - COMMIT
+ move_games: 34 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 26 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  34     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/kenmare/kenmare-bowbells-burke-central-honkers/football/schedule/" --to "Kenmare-Bowbells-Burke Central (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/kenmare/kenmare-bowbells-burke-central-honkers/football/schedule/ -> Kenmare-Bowbells-Burke Central (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName                        NewTeam_ID
+   https://www.maxpreps.com/nd/kenmare/kenm  Kenmare Bowbells (ND)  99       Kenmare-Bowbells-Burke Central (ND)  63685     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Lakota Nelson County (ND)" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Lakota Nelson County (ND) -> Nelson County co-op [Lakota-Dakota Prairie] (ND), seasons 1877-2026 - COMMIT
+ move_games: 32 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  32     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/lakota/nelson-county-co-op-lakota-dakota-prairie-/football/schedule/" --to "Nelson County co-op [Lakota-Dakota Prairie] (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/lakota/nelson-county-co-op-lakota-dakota-prairie-/football/schedule/ -> Nelson County co-op [Lakota-Dakota Prairie] (ND) - COMMIT
+   URL                                       ProperName                 Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/nd/lakota/nelso  Lakota Nelson County (ND)  16824    Nelson County co-op [Lakota-Dakota Prair  10092     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Lamoure Litchville (ND)" --to "LaMoure-Litchville-Marion (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Lamoure Litchville (ND) -> LaMoure-Litchville-Marion (ND), seasons 1877-2026 - COMMIT
+ move_games: 42 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 20 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  42     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/lamoure/lamoure-litchville-marion-loboes/football/schedule/" --to "LaMoure-Litchville-Marion (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/lamoure/lamoure-litchville-marion-loboes/football/schedule/ -> LaMoure-Litchville-Marion (ND) - COMMIT
+   URL                                       ProperName               Team_ID  NewProperName                   NewTeam_ID
+   https://www.maxpreps.com/nd/lamoure/lamo  Lamoure Litchville (ND)  32791    LaMoure-Litchville-Marion (ND)  64033     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Langdon Edmore (ND)" --to "Langdon-Edmore-Munich (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Langdon Edmore (ND) -> Langdon-Edmore-Munich (ND), seasons 1877-2026 - COMMIT
+ move_games: 44 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 10 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  44     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/langdon/langdon-edmore-munich/football/schedule/" --to "Langdon-Edmore-Munich (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/langdon/langdon-edmore-munich/football/schedule/ -> Langdon-Edmore-Munich (ND) - COMMIT
+   URL                                       ProperName           Team_ID  NewProperName               NewTeam_ID
+   https://www.maxpreps.com/nd/langdon/lang  Langdon Edmore (ND)  15734    Langdon-Edmore-Munich (ND)  9809      
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Minot South Prairie (ND)" --to "Minot South Prairie-Max (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Minot South Prairie (ND) -> Minot South Prairie-Max (ND), seasons 1877-2026 - COMMIT
+ move_games: 44 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  44     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/minot/south-prairie-max/football/schedule/" --to "Minot South Prairie-Max (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/minot/south-prairie-max/football/schedule/ -> Minot South Prairie-Max (ND) - COMMIT
+   URL                                       ProperName                Team_ID  NewProperName                 NewTeam_ID
+   https://www.maxpreps.com/nd/minot/south-  Minot South Prairie (ND)  9594     Minot South Prairie-Max (ND)  37514     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Mott-Regent (ND)" --to "Mott-Regent-New England (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Mott-Regent (ND) -> Mott-Regent-New England (ND), seasons 1877-2026 - COMMIT
+ move_games: 180 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 27 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  180    1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/mott/mott-regent-new-england/football/schedule/" --to "Mott-Regent-New England (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/mott/mott-regent-new-england/football/schedule/ -> Mott-Regent-New England (ND) - COMMIT
+   URL                                       ProperName        Team_ID  NewProperName                 NewTeam_ID
+   https://www.maxpreps.com/nd/mott/mott-re  Mott-Regent (ND)  8981     Mott-Regent-New England (ND)  21364     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Napoleon Gackle (ND)" --to "Napoleon-Gackle-Streeter (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Napoleon Gackle (ND) -> Napoleon-Gackle-Streeter (ND), seasons 1877-2026 - COMMIT
+ move_games: 34 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 52 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  34     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/napoleon/napoleon-gackle-streeter-imperials/football/schedule/" --to "Napoleon-Gackle-Streeter (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/napoleon/napoleon-gackle-streeter-imperials/football/schedule/ -> Napoleon-Gackle-Streeter (ND) - COMMIT
+   URL                                       ProperName            Team_ID  NewProperName                  NewTeam_ID
+   https://www.maxpreps.com/nd/napoleon/nap  Napoleon Gackle (ND)  12982    Napoleon-Gackle-Streeter (ND)  20872     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "North Border co-op [Walhalla-Pembina-Neche] (ND)" --to "Walhalla North Border co-op [Walhalla-Pembina] (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE North Border co-op [Walhalla-Pembina-Neche] (ND) -> Walhalla North Border co-op [Walhalla-Pembina] (ND), seasons 1877-2026 - COMMIT
+ move_games: 185 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 25 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  185    1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/walhalla/north-border-co-op-walhalla-pembina-eagles/football/schedule/" --to "Walhalla North Border co-op [Walhalla-Pembina] (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/walhalla/north-border-co-op-walhalla-pembina-eagles/football/schedule/ -> Walhalla North Border co-op [Walhalla-Pembina] (ND) - COMMIT
+   URL                                       ProperName                                Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/nd/walhalla/nor  North Border co-op [Walhalla-Pembina-Nec  66021    Walhalla North Border co-op [Walhalla-Pe  70958     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Northwood Hatton Northwood (ND)" --to "Hatton-Northwood (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Northwood Hatton Northwood (ND) -> Hatton-Northwood (ND), seasons 1877-2026 - COMMIT
+ move_games: 32 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0955.csv
+ move_by_season: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0955.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  32     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/northwood/hatton-northwood-thunder/football/schedule/" --to "Hatton-Northwood (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/northwood/hatton-northwood-thunder/football/schedule/ -> Hatton-Northwood (ND) - COMMIT
+   URL                                       ProperName                       Team_ID  NewProperName          NewTeam_ID
+   https://www.maxpreps.com/nd/northwood/ha  Northwood Hatton Northwood (ND)  27333    Hatton-Northwood (ND)  62934     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Ray Powers (ND)" --to "Ray-Powers Lake (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Ray Powers (ND) -> Ray-Powers Lake (ND), seasons 1877-2026 - COMMIT
+ move_games: 40 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 10 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  40     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/ray/ray-powers-lake/football/schedule/" --to "Ray-Powers Lake (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/ray/ray-powers-lake/football/schedule/ -> Ray-Powers Lake (ND) - COMMIT
+   URL                                       ProperName       Team_ID  NewProperName         NewTeam_ID
+   https://www.maxpreps.com/nd/ray/ray-powe  Ray Powers (ND)  13653    Ray-Powers Lake (ND)  11327     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Richardton-Taylor (ND)" --to "Richardton-Taylor-Hebron (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Richardton-Taylor (ND) -> Richardton-Taylor-Hebron (ND), seasons 1877-2026 - COMMIT
+ move_games: 187 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 43 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  187    1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/richardton/richardton-taylor-hebron-raiders/football/schedule/" --to "Richardton-Taylor-Hebron (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/richardton/richardton-taylor-hebron-raiders/football/schedule/ -> Richardton-Taylor-Hebron (ND) - COMMIT
+   URL                                       ProperName              Team_ID  NewProperName                  NewTeam_ID
+   https://www.maxpreps.com/nd/richardton/r  Richardton-Taylor (ND)  4012     Richardton-Taylor-Hebron (ND)  597       
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team SD --from "Rosholt Tri St. ate (SD)" --to "Rosholt Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Rosholt Tri St. ate (SD) -> Rosholt Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD), seasons 1877-2026 - COMMIT
+ move_games: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\SD\SD_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 5 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\SD\SD_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  7      1                  None
+
+>>> remap SD --url "https://www.maxpreps.com/sd/rosholt/tri-state-co-op-rosholt-fairmount-campbell-tintah-tigers/football/schedule/" --to "Rosholt Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD)" --commit
+
+REMAP https://www.maxpreps.com/sd/rosholt/tri-state-co-op-rosholt-fairmount-campbell-tintah-tigers/football/schedule/ -> Rosholt Tri-State co-op [Rosholt-Fairmount-Campbell-Tintah] (SD) - COMMIT
+   URL                                       ProperName                Team_ID  NewProperName                             NewTeam_ID
+   https://www.maxpreps.com/sd/rosholt/tri-  Rosholt Tri St. ate (SD)  26204    Rosholt Tri-State co-op [Rosholt-Fairmou  67488     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Tower City Maple Valley (ND)" --to "Tower City Maple Valley-Hope-Page (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Tower City Maple Valley (ND) -> Tower City Maple Valley-Hope-Page (ND), seasons 1877-2026 - COMMIT
+ move_games: 331 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 52 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  331    1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/tower-city/maple-valley-hope-page/football/schedule/" --to "Tower City Maple Valley-Hope-Page (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/tower-city/maple-valley-hope-page/football/schedule/ -> Tower City Maple Valley-Hope-Page (ND) - COMMIT
+   URL                                       ProperName                    Team_ID  NewProperName                           NewTeam_ID
+   https://www.maxpreps.com/nd/tower-city/m  Tower City Maple Valley (ND)  68975    Tower City Maple Valley-Hope-Page (ND)  2850      
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Towner Granville (ND)" --to "Towner-Granville-Upham (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Towner Granville (ND) -> Towner-Granville-Upham (ND), seasons 1877-2026 - COMMIT
+ move_games: 35 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 23 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  35     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/towner/towner-granville-upham-titans/football/schedule/" --to "Towner-Granville-Upham (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/towner/towner-granville-upham-titans/football/schedule/ -> Towner-Granville-Upham (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName                NewTeam_ID
+   https://www.maxpreps.com/nd/towner/towne  Towner Granville (ND)  5470     Towner-Granville-Upham (ND)  68979     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Trenton Trinity (ND)" --to "Trenton-Trinity Christian (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Trenton Trinity (ND) -> Trenton-Trinity Christian (ND), seasons 1877-2026 - COMMIT
+ move_games: 22 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 16 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  22     1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/trenton/trenton-trinity-christian-tigers/football/schedule/" --to "Trenton-Trinity Christian (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/trenton/trenton-trinity-christian-tigers/football/schedule/ -> Trenton-Trinity Christian (ND) - COMMIT
+   URL                                       ProperName            Team_ID  NewProperName                   NewTeam_ID
+   https://www.maxpreps.com/nd/trenton/tren  Trenton Trinity (ND)  14347    Trenton-Trinity Christian (ND)  45275     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+>>> move-team ND --from "Westhope Newburg (ND)" --to "Westhope-Newburg-Glenburn (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: MaxPreps mapping short/garbled name -> established name" --commit
+
+MOVE Westhope Newburg (ND) -> Westhope-Newburg-Glenburn (ND), seasons 1877-2026 - COMMIT
+ move_games: 9 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_0956.csv
+ move_by_season: 15 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_0956.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  9      1                  None
+
+>>> remap ND --url "https://www.maxpreps.com/nd/westhope/westhope-newburg-glenburn-sioux/football/schedule/" --to "Westhope-Newburg-Glenburn (ND)" --commit
+
+REMAP https://www.maxpreps.com/nd/westhope/westhope-newburg-glenburn-sioux/football/schedule/ -> Westhope-Newburg-Glenburn (ND) - COMMIT
+   URL                                       ProperName             Team_ID  NewProperName                   NewTeam_ID
+   https://www.maxpreps.com/nd/westhope/wes  Westhope Newburg (ND)  16874    Westhope-Newburg-Glenburn (ND)  69691     
+   Status     Rows  Err 
+   COMMITTED  1     None
+
+=== OK 2026-12-17 09:56:38

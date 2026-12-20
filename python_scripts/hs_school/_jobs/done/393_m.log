@@ -1,0 +1,57 @@
+
+>>> move-team ND --from "Steele Kidder County co-op [Steele-Dawson-Tappen] (ND)" --to "Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+
+MOVE Steele Kidder County co-op [Steele-Dawson-Tappen] (ND) -> Kidder County co-op [Steele-Dawson-Tappen-Tuttle-Pettibone] (ND), seasons 2022-2022 - COMMIT
+ move_games: 3 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1054.csv
+ move_by_season: 17 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1054.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  3      1                  None
+
+>>> move-team ND --from "Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND)" --to "North Prairie co-op (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+
+MOVE Rolette North Prairie co-op [Rolette-Wolford-Rolla] (ND) -> North Prairie co-op (ND), seasons 2022-2022 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1054.csv
+ move_by_season: 16 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1054.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "Ellendale-Edgeley-Kulm-Montpelier (ND)" --to "Ellendale-Edgeley-Kulm (ND)" --seasons 1877-2026 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+
+MOVE Ellendale-Edgeley-Kulm-Montpelier (ND) -> Ellendale-Edgeley-Kulm (ND), seasons 1877-2026 - COMMIT
+ move_games: 4 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1054.csv
+ move_by_season: 14 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1054.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  4      1                  None
+
+>>> move-team ND --from "Parshall (ND)" --to "Parshall-White Shield (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+
+MOVE Parshall (ND) -> Parshall-White Shield (ND), seasons 2022-2022 - COMMIT
+ move_games: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1054.csv
+ move_by_season: 60 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1054.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  1      1                  None
+
+>>> move-team ND --from "Fargo Shanley (ND)" --to "Fargo Shanley Oak (ND)" --seasons 2022-2022 --reason "ND 22-23 re-import: same 2022 team under two names" --commit
+
+MOVE Fargo Shanley (ND) -> Fargo Shanley Oak (ND), seasons 2022-2022 - COMMIT
+ move_games: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_games_COMMITTED_20261217_1054.csv
+ move_by_season: 80 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_move_by_season_COMMITTED_20261217_1054.csv
+   Status     Games  ToNameInTeamNames  Err 
+   COMMITTED  1      1                  None
+
+>>> dedup ND --commit
+
+DEDUP v4 ND - COMMIT
+ dedup_archive: 7 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_archive_COMMITTED_20261217_1054.csv
+ dedup_review: 2 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_review_COMMITTED_20261217_1054.csv
+ dedup_summary: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_dedup_summary_COMMITTED_20261217_1054.csv
+   Mode       State  GamesInScope  DuplicatesToArchive  ReviewOnlyPairs  RunID                               
+   COMMITTED  ND     38829         7                    2                F88B30F1-F62A-47A9-A4E5-D77F145A3F50
+
+>>> query ND nd22check.sql
+
+QUERY nd22check (2 result sets)
+ set 1: 1 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_1_20261217_1054.csv
+ set 2: 19 rows -> C:\Users\demck\OneDrive\Football_2024\static-football-rankings\python_scripts\hs_school\ND\ND_q_nd22check_2_20261217_1054.csv
+
+=== OK 2026-12-17 10:54:48

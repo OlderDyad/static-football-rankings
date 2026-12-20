@@ -1,0 +1,6 @@
+SET NOCOUNT ON;
+SELECT Teams = COUNT(*), AvgGames = AVG(CAST(g AS float)), Under7 = SUM(CASE WHEN g < 7 THEN 1 ELSE 0 END) FROM (
+ SELECT T, g = COUNT(*) FROM (SELECT T = Home FROM dbo.HS_Scores WHERE Season = 2022 AND Home_Score IS NOT NULL UNION ALL SELECT Visitor FROM dbo.HS_Scores WHERE Season = 2022 AND Home_Score IS NOT NULL) x
+ WHERE T LIKE '%(ND)' GROUP BY T) y;
+SELECT T, g = COUNT(*) FROM (SELECT T = Home FROM dbo.HS_Scores WHERE Season = 2022 AND Home_Score IS NOT NULL UNION ALL SELECT Visitor FROM dbo.HS_Scores WHERE Season = 2022 AND Home_Score IS NOT NULL) x
+ WHERE T LIKE '%(ND)' GROUP BY T HAVING COUNT(*) < 7 ORDER BY g;
