@@ -8,7 +8,7 @@ $outputDir = "C:\Users\demck\OneDrive\Football_2024\static-football-rankings\doc
 # Setup directories
 New-Item -ItemType Directory -Force -Path (Split-Path $logFile) | Out-Null
 New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
-Remove-Item "$outputDir\mcknight-national-champions.json" -ErrorAction SilentlyContinue
+# (2026-12-22) keep the previous JSON until a new one is written successfully
 
 # Start logging
 Get-Date | Out-File $logFile
@@ -43,6 +43,7 @@ try {
     # Execute stored procedure to get McKnight National Champions
     Write-Host "Processing McKnight National Champions..."
     $command = New-Object System.Data.SqlClient.SqlCommand("EXEC dbo.Get_McKnight_National_Champions", $connection)
+    $command.CommandTimeout = 900   # 2026-12-22: proc takes longer than the 30 s default; timeout left the page on "Coming soon"
     $adapter = New-Object System.Data.SqlClient.SqlDataAdapter($command)
     $dataset = New-Object System.Data.DataSet
     $adapter.Fill($dataset)

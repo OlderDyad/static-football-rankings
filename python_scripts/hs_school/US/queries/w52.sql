@@ -1,0 +1,2 @@
+SET NOCOUNT ON;
+SELECT Season, N = COUNT(*), Added = MAX(Date_Added) FROM dbo.HS_Rankings WHERE Week = 52 AND (Season BETWEEN 2003 AND 2026 OR Season BETWEEN 1967 AND 1971) GROUP BY Season ORDER BY Season;
